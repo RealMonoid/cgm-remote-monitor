@@ -50,7 +50,7 @@ def load_all(cfg: Config) -> dict:
     for part in ("dev", "holdout"):
         d[f"B_mi_{part}"] = _read(R / "experiment_B" / f"B_mi_{part}.csv")
         d[f"B_cond_{part}"] = _read(R / "experiment_B" / f"B_conditional_{part}.csv")
-    d["B_null"] = _read(R / "experiment_B" / "B_mi_under_null_dev.csv")
+    d["B_null"] = _read(R / "experiment_B" / "B_mi_under_null_dev.parquet")
     d["D_wf"] = _read(R / "experiment_D" / "D_walkforward.csv")
     d["D_hold"] = _read(R / "experiment_D" / "D_holdout.csv")
     for part in ("dev", "valid", "holdout"):

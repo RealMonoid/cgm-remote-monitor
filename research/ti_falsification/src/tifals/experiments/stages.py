@@ -54,7 +54,7 @@ def stage_b(cfg: Config, series, part: str, null_counts: dict | None = None, tag
     pd.concat(conds).to_csv(out / f"B_conditional_{part}{tag}.csv", index=False)
     pd.concat(mis).to_csv(out / f"B_mi_{part}{tag}.csv", index=False)
     if nulls:
-        pd.concat(nulls).to_csv(out / f"B_mi_under_null_{part}.csv", index=False)
+        pd.concat(nulls).to_parquet(out / f"B_mi_under_null_{part}.parquet", index=False)
 
 
 def _cfg_with(cfg: Config, upd: dict) -> Config:
