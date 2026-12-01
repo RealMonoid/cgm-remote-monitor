@@ -232,9 +232,10 @@ def fig_oos(th, df, title: str):
         ax.axvline(0, color=th["ink"], lw=1)
         ax.set_yticks(range(len(fams)), fams)
         ax.set_title(t)
-        ax.set_xlabel("ΔR²_OS (Basispunkte)")
-        lim = np.nanquantile(np.abs(d["delta_r2"].to_numpy() * 1e4), 0.98) if len(d) else 1
-        ax.set_xlim(-lim * 1.1, lim * 1.1)
+        ax.set_xlabel("ΔR²_OS (Basispunkte, symlog)")
+        ax.set_xscale("symlog", linthresh=10)
+        lim = np.nanmax(np.abs(d["delta_r2"].to_numpy() * 1e4)) if len(d) else 10
+        ax.set_xlim(-lim * 1.3, lim * 1.3)
     fig.suptitle(title, fontsize=11, fontweight="bold")
     fig.tight_layout()
     return fig
