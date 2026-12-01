@@ -1,0 +1,40 @@
+<h3>Daten</h3>
+<ul>
+<li><b>Eine Börse, drei Assets.</b> Nur Binance-Spot. BTC, ETH und SOL sind heute große, gelistete Assets; ausgelistete oder gescheiterte Coins fehlen. Survivorship Bias ist mit dieser vorgegebenen Auswahl nicht prüfbar, sondern nur benennbar: Aussagen gelten für überlebende Großwerte.</li>
+<li><b>Zugriff.</b> <code>api.binance.com</code> ist aus der Ausführungsumgebung geoblockt (HTTP 451). Verwendet wurden die offiziellen Spiegel <code>data.binance.vision</code> und <code>data-api.binance.vision</code>; beide stimmten für die letzten 1 000 Kerzen jeder Serie exakt überein.</li>
+<li><b>Entfernte Kerzen.</b> Nicht rasterkonforme Kerzen (u. a. ein um 14,8 s versetzter Abschnitt nach dem Wartungsfenster am 8./9.02.2018) und abgeschnittene Kerzen vor Wartungen wurden entfernt; das vergrößert die dokumentierten Lücken. Lücken werden nicht aufgefüllt; Renditen über Lücken hinweg gehen als ein Schritt in die Kalibrierung ein.</li>
+</ul>
+<h3>Nullmodelle</h3>
+<ul>
+<li><b>Intraday-Saisonalität</b> (Tageszeitmuster der Volatilität) ist in keinem parametrischen Nullmodell enthalten; M1 und M5 zerstören sie, M2 erhält sie nur innerhalb von Blöcken. Abweichungen auf 5m/15m/1h können daher teilweise Saisonalität widerspiegeln statt indikatorrelevanter Struktur.</li>
+<li><b>IGARCH-Grenze.</b> Die GARCH-Persistenz liegt praktisch bei 1. Die Modelle sind formal strikt stationär, erzeugen aber stark streuende Volatilitätsniveaus. M3/M4 sind damit „anspruchsvoller“, aber selbst fehlspezifiziert (keine Niveaubrüche, keine Saisonalität, symmetrische bzw. einfache Asymmetrie).</li>
+<li><b>Synthetische Kerzen (M0, M3, M4)</b> erhalten die gemeinsame Verteilung von standardisierter Rendite und Kerzenform sowie deren Skalierung mit lokaler Volatilität, nicht aber eine eigenständige zeitliche Abhängigkeit der Kerzenformen jenseits der Volatilität.</li>
+<li><b>IAAFT</b> wird auf Renditen angewendet (30 Iterationen, Spektralfehler &lt; 0,3 %). Es erhält Verteilung und lineare Autokorrelation, zerstört aber Volatilitätscluster — eine Ablehnung gegen M5 kann daher allein auf Volatilitätsclustern beruhen (siehe Kontrolle NEG_GARCH).</li>
+<li>Ablehnungen sind immer modellrelativ: Sie zeigen nur, dass ein konkretes Nullmodell eine Statistik nicht reproduziert, nicht welcher Marktmechanismus sie erzeugt.</li>
+</ul>
+<h3>Statistik</h3>
+<ul>
+<li>Empirische p-Werte haben eine Auflösungsgrenze von 2/(N+1); jenseits von 10 Überschreitungen wird die Tail-Wahrscheinlichkeit über eine verallgemeinerte Pareto-Verteilung geschätzt (Amendment 2). Diese Schätzung ist modellbasiert und für sehr extreme Werte unsicher; die empirischen p-Werte stehen daneben.</li>
+<li>BH setzt positive Abhängigkeit voraus; BY gilt allgemein, ist aber sehr konservativ. Die Statistiken sind stark korreliert (dieselben Indikatoren, überlappende Horizonte), deshalb sind Zählungen „signifikanter Tests“ keine unabhängigen Belege.</li>
+<li>Die bedingte MI wird mit einem konservativen Verschiebungs-Nullmodell getestet; grobe Benchmark-Strata lassen Restinformation der Benchmark in der CMI zurück. Der primäre Test auf Zusatznutzen ist Experiment D.</li>
+<li>Experiment D verwendet ausschließlich lineare Modelle (Ridge, lineares Wahrscheinlichkeitsmodell) ohne Hyperparameter-Suche. „Kein Zusatznutzen“ gilt für diese Modellklasse; nichtlineare Verwendungen der Indikatoren sind nicht widerlegt, aber nach der Data-Processing-Ungleichung durch die Information der Eingangsdaten begrenzt.</li>
+<li>Die Power-Kategorie beruht auf vorab gesetzten Äquivalenzmargen je Statistiktyp; andere Margen verschieben die Grenze zwischen „keine belastbare Abweichung“ und „unzureichende Teststärke“.</li>
+</ul>
+<h3>Ökonomie</h3>
+<ul>
+<li>Kostenannahmen (Gebühr, halber Spread, Slippage) sind pauschal und volumenunabhängig; Market Impact größerer Orders, Ausfälle und Latenz jenseits einer Kerze sind nicht modelliert. Keine Leerverkäufe, kein Hebel, keine Finanzierungskosten.</li>
+<li>Die Regeln sind Lehrbuchversionen ohne Optimierung; andere, ebenso plausible Varianten können anders abschneiden. Profitabilität wäre kein Kausalnachweis.</li>
+</ul>
+<h3>Umfang der Simulationen</h3>
+<ul>
+<li>Experiment A: 1 000 Surrogate je Serie und Nullmodell, 10 000 für 4h und 1d; Moving-Block-Bootstrap 200 Replikationen. 10 000 Surrogate für 5m–1h waren mit 4 CPU-Kernen nicht im verfügbaren Zeitrahmen möglich (5m-IAAFT ≈ 3 s je Surrogat).</li>
+<li>Experiment E: 500 Surrogate je Serie, Segment und Nullmodell (M1, M2_L100, M3). Experiment B „MI unter H0“: 3–20 Surrogate je Serie und Nullmodell (deskriptiv). Experiment F: 20–200 H0-Testpfade je Serie und Segment.</li>
+<li>Der Holdout umfasst eine einzige Marktphase (2025-01-01 bis 2026-11-30).</li>
+</ul>
+<h3>Aus den Ergebnissen</h3>
+<ul>
+<li><b>Neuauswertung A (Entwicklung).</b> Der Simulationsprozess für A auf den Entwicklungsdaten war vor Amendment 2 (GPD-Tail-p-Werte) gestartet worden; seine abschließende Auswertung enthielt daher nur empirische p-Werte, während der Holdout bereits GPD-p-Werte nutzte. Die Auswertung der unveränderten Entwicklungs-Checkpoints wurde nach dem Holdout-Lauf mit dem eingefrorenen Code wiederholt (keine neue Simulation, keine Methodenänderung). Dadurch stieg die Zahl robuster Fälle von 74 auf 79 und die der streng robusten von 0 auf 6; vermerkt in <code>preregistration.json</code> (post_freeze_notes).</li>
+<li><b>Teststärke der Kontrollen.</b> Eine lineare Autokorrelation von ±0,05 (POS_MOM, POS_MR) wurde mit 12 000 Stundenkerzen gegen GARCH nur in 0–3 % der Statistiken erkannt, persistente Regime-Trends dagegen in 25 %. Schwache, aber reale Abhängigkeiten dieser Größenordnung bleiben in 4h- und 1d-Daten daher unentdeckbar.</li>
+<li><b>Marktphase des Holdouts.</b> 2025–26 war für alle drei Assets ein Abwärtsmarkt (Buy-&amp;-Hold-Sharpe 1d −2,1 bis −3,1). Long/Flat-Trendregeln profitieren darin mechanisch vom Flat-Sein; das Timing-Alpha relativ zu einer exposure-gleichen passiven Position korrigiert das nur teilweise.</li>
+<li><b>Mehrere Kennzahlen, ein Phänomen.</b> Die robusten 5m-Abweichungen (RSI-Entropie, %B-Streuung, EMA-Kreuzungsraten) messen weitgehend dieselbe kurzfristige Mean Reversion und sind keine unabhängigen Bestätigungen.</li>
+</ul>

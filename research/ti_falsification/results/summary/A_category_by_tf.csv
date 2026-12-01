@@ -1,0 +1,6 @@
+timeframe,insufficient_power,no_reliable_deviation,only_vs_simple_nulls,partial_vs_advanced_nulls,robust_vs_advanced_nulls
+15m,12,29,28,392,7
+1d,359,46,45,18,0
+1h,45,87,49,286,1
+4h,132,132,68,136,0
+5m,8,14,14,361,71

@@ -1,0 +1,67 @@
+<p class="lede"><b>Befund:</b> Die fünf Indikatoren erzeugen ihre bekanntesten „Signale“ — Trendphasen, Unterstützungen, überkaufte Zonen, Ausbrüche — in nahezu gleicher Häufigkeit auch auf Zufallsreihen. Was über realistische Nullmodelle hinaus robust bleibt, ist kurzfristige Mikrostruktur auf 5-Minuten-Daten und Information über künftige <em>Volatilität</em>. Information über künftige <em>Richtung</em> ist winzig, steckt größtenteils schon in vergangenen Renditen und überlebt keine Transaktionskosten.</p>
+
+<div class="kpis">
+<div class="kpi"><b>41 %</b><span>der Zeit zeigt der ADX „Trend“ (&gt; 25) schon im Gauß-Random-Walk (real 49 %)</span></div>
+<div class="kpi"><b>6 von 2 340</b><span>Statistiken streng robust gegen alle anspruchsvollen Nullmodelle und im Holdout repliziert — alle auf 5m</span></div>
+<div class="kpi"><b>+26 bp</b><span>medianer Zusatz-R²<sub>OS</sub> für Volatilität im Holdout (192 von 450 Vergleichen nützlich)</span></div>
+<div class="kpi"><b>0 von 105</b><span>Handelsregeln im Holdout mit BH-signifikantem Netto-Timing-Alpha</span></div>
+</div>
+
+<h3>1. Welche Indikatoren erzeugen vergleichbare Muster auf realen und zufälligen Zeitreihen?</h3>
+<div class="answer neg">
+<p>Alle fünf, und zwar bei den Mustern, mit denen sie üblicherweise interpretiert werden (Median über 15 Serien, Entwicklungsdaten):</p>
+<ul>
+<li><b>ADX</b>: Zeitanteil ADX &gt; 25 real 49,5 %, im Gauß-Random-Walk (M0) 40,8 %, in der reinen Permutation der echten Renditen (M1) 50,8 %. Die „Trendhäufigkeit“ wird also schon von der Renditeverteilung (fette Ränder) ohne jede zeitliche Abhängigkeit erzeugt. Nach einer ADX-Kreuzung über 25 bewegt sich der Kurs in 48 % der Fälle in DI-Richtung.</li>
+<li><b>EMA</b>: Die Wahrscheinlichkeit, dass ein EMA20-„Support/Widerstand“ fünf Kerzen hält, ist real 38,6 % und im Random Walk 39,0 %. Der Zeitanteil der Bull-Ausrichtung (Kurs &gt; EMA20 &gt; EMA50 &gt; EMA200) liegt real bei 25,7 %, im Random Walk bei 24,9 %.</li>
+<li><b>RSI</b>: Zeitanteil RSI &gt; 70 real 4,6 %, Random Walk 4,9 %. Die Erholung nach Verlassen von &lt; 30 (Anstieg in 10 Kerzen) gelingt real in 50,9 %, unter allen Nullmodellen in 49,7–51,4 %.</li>
+<li><b>MACD</b>: 77 Signalkreuzungen je 1 000 Kerzen real, 82 im Random Walk; Trefferquote der Aufwärtskreuzung 50,3 % real vs. 49–51 % unter allen Nullmodellen. Signal-Kreuzung und Vorzeichenwechsel des Histogramms sind mathematisch identisch, ebenso EMA-Steigungswechsel und Kurskreuzung des EMA.</li>
+<li><b>Bollinger</b>: 30 Ausbrüche über das obere Band je 1 000 Kerzen real, 32 im Random Walk. Nach einer Bandbreiten-Kompression folgt in 97 % der Fälle binnen 20 Kerzen ein Schluss außerhalb der Bänder — im Random Walk ebenfalls 97,6 %. Der „Squeeze kündigt Ausbruch an“ ist damit eine Eigenschaft der Konstruktion.</li>
+</ul>
+<p>Auf <b>Tagesdaten</b> ist praktisch nichts von den Nullmodellen unterscheidbar: je nach Nullmodell werden höchstens 11 % der Statistiken abgelehnt, 359 von 468 Fällen fallen in die Kategorie „unzureichende Teststärke“. Das ist kein Beleg für Zufälligkeit, sondern dafür, dass drei bis fünf Jahre Tageskerzen für diese Fragen zu wenig Information enthalten.</p>
+</div>
+
+<h3>2. Welche Strukturen verschwinden mit realistischeren Nullmodellen?</h3>
+<div class="answer neg">
+<p>Der Anteil BH-signifikanter Statistiken fällt entlang der Hierarchie: gegen M0/M1 je nach Familie 37–61 %, gegen GARCH (M3) 18–51 %, gegen IAAFT (M5) 41–56 %, gegen den Block-Bootstrap mit 100 Kerzen (M2_L100) nur noch 5–23 % und mit 500 Kerzen 0–7 %. Was reale Kurse von Zufallsreihen unterscheidet, sind also Abhängigkeiten kürzer als etwa 100 Kerzen (Volatilitätscluster, kurzfristige Renditeabhängigkeit, Intraday-Muster) — nicht die langen Trends, die EMA200, MACD oder ADX suggerieren. Mit wachsender Zeitebene verschwinden die Abweichungen fast vollständig (Ablehnung gegen M3: 5m 70 %, 15m 59 %, 1h 30 %, 4h 12 %, 1d 3 %).</p>
+</div>
+
+<h3>3. Welche Strukturen bleiben robust bestehen?</h3>
+<div class="answer">
+<p>79 von 2 340 Fällen (Serie × Statistik) sind gegen alle vier anspruchsvollen Nullmodelle mit gleichem Vorzeichen abgelehnt: 71 auf 5m, 7 auf 15m, 1 auf 1h, keiner auf 4h oder 1d. Sechs davon sind <b>streng robust</b> (BY-signifikant gegen alle und im Holdout repliziert), alle auf 5m: geringere Entropie und Entropierate der RSI-Zustände (BTC, ETH), geringere Streuung von Bollinger-%B (ETH, SOL) und geringere Streuung der EMA200-Steigung (SOL). Inhaltlich zeigen die robusten Abweichungen dasselbe Bild: Auf 5m ist der reale Markt „zappeliger“ als jedes Nullmodell — mehr EMA-Kreuzungen, kürzere Trendphasen, RSI und %B konzentrierter um die Mitte. Der Mechanismus ist nicht identifiziert; naheliegende Kandidaten sind Mikrostruktur (Bid-Ask-Bounce, negative Autokorrelation erster Ordnung) und die Intraday-Saisonalität, die kein Nullmodell enthält.</p>
+<p>Replikation insgesamt: Von allen in der Entwicklung BH-abgelehnten Tests waren im Holdout 65 % erneut mit p &lt; 0,05 abgelehnt (Basisrate bei nicht abgelehnten 15 %), 90 % mit gleichem Vorzeichen — auf 5m 77 %, 15m 69 %, 1h 55 %, 4h 31 %, 1d 14 %.</p>
+</div>
+
+<h3>4. Welche Indikatoren liefern prognostischen Nutzen gegenüber einfachen Benchmarks?</h3>
+<div class="answer">
+<ul>
+<li><b>Renditehöhe: keiner.</b> Nur 2 von 450 Vergleichen (Benchmark + Indikator vs. Benchmark) sind in Walk-Forward <em>und</em> Holdout nützlich.</li>
+<li><b>Richtung: kaum.</b> Es gibt eine replizierte konträre Struktur auf kurzen Zeitebenen: Nach RSI &gt; 70, Bull-Ausrichtung, ADX-Aufwärtstrend oder einem Schluss über dem oberen Band steigt der Kurs in den nächsten 5 Kerzen seltener, nach den Gegenstücken häufiger (Holdout 5m: −2,6 bis −6,5 bzw. +2,7 bis +5,5 Prozentpunkte). Die Zustandseffekte korrelieren zwischen Entwicklung und Holdout mit 0,95 (5m), 0,88 (15m) und 0,67 (1h). Diese Information steckt aber fast vollständig schon in vergangenen Renditen: Zusatznutzen in 73 von 450 Vergleichen, nur auf 5m/15m/1h, medianer ΔR²<sub>OS</sub> +0,5 bp, AUC 0,5267 → 0,5275. Das in der Entwicklung sichtbare Momentum-Muster auf 4h/1d repliziert im Holdout nicht (Korrelation −0,36 bzw. −0,05).</li>
+<li><b>Volatilität: ja, EMA-, Bollinger- und RSI-Merkmale.</b> 192 von 450 Vergleichen sind in Walk-Forward und Holdout nützlich, medianer ΔR²<sub>OS</sub> +29 bp bzw. +26 bp über einer HAR-artigen Benchmark mit R² ≈ 37 %; am stärksten die EMA-Familie (68 % der Vergleiche), MACD und ADX deutlich schwächer. Ein Teil davon ist reine Volatilitätspersistenz: Unter GARCH-Surrogaten tragen dieselben Indikatoren ebenfalls Volatilitätsinformation, unter der Permutation nicht.</li>
+<li><b>Informationsgehalt:</b> Die bias-korrigierte MI zwischen Indikator und Richtung liegt im Median bei 0,1–0,9 Millibit — weniger als 0,1 % der Unsicherheit eines Münzwurfs. Gemäß Data-Processing-Ungleichung sind die Indikatoren eine verlustbehaftete Kompression ihrer Eingangsdaten: Für Volatilität erreicht das Modell mit Rohdaten-Lags (RICH) im Holdout R² 39 %, die Indikatoren allein 7,6 %; für Rendite und Richtung ist keines der Modelle besser als der Mittelwert (RICH überanpasst).</li>
+</ul>
+</div>
+
+<h3>5. Welche Effekte bleiben nach Transaktionskosten ökonomisch relevant?</h3>
+<div class="answer neg">
+<p>Keiner. Im Holdout erfüllt keine der 105 Regel-Serien-Kombinationen das präregistrierte Kriterium (Netto-Timing-Alpha &gt; 0 und BH-signifikant gegen M1, M2_L100 und M3). Roh (p &lt; 0,05 gegen alle drei Nullmodelle) sind es zwei — EMA-Trend und EMA-Crossover auf BTC 1d —, so viele, wie der Zufall erwarten lässt; ihre Netto-Sharpe war negativ (−0,4 bzw. −0,5), sie verloren im Bärenmarkt 2025–26 nur weniger als Buy &amp; Hold (Sharpe −2,7). In der Entwicklung (2017–2022) wirkten Trendregeln auf 4h/1d profitabel, in der Validierung 2023–24 war kein einziges Timing-Alpha gegen M1 oder M3 signifikant (gegen M2_L100 roh 2 von 105) und alle Regeln lagen im Median unter Buy &amp; Hold. Auf 5m/15m zerstören Umschläge von 700–8 500 Positionswechseln pro Jahr jedes Bruttosignal (Netto-Sharpe −1 bis −30) — auch die real vorhandene konträre Struktur.</p>
+</div>
+
+<h3>6. Sind nullmodellbereinigte Indikatoren informativer oder nützlicher?</h3>
+<div class="answer neg">
+<p>Nein. Die Diagnose-Indikatoren sind sauber kalibriert (unter GARCH-Testpfaden 4,3–4,8 % |Z| &gt; 1,96), aber reale Reihen zeigen nicht häufiger ungewöhnliche Zustände: Zwar überleben in 19 von 150 (Entwicklung/Validierung) bzw. 11 von 75 (Holdout) Kombinationen aus Serie und Familie einzelne rollierende Fenster die BH-Korrektur, ihre Zahl ist aber überall mit den GARCH-Testpfaden vereinbar (kleinstes p 0,065 bzw. 0,099). Z trägt weniger Information als der Rohindikator (Richtung im Holdout z. B. EMA 0,13 vs. 1,25 Millibit), ist out-of-sample in 3 % (Richtung) bzw. 16 % (Volatilität) der Vergleiche nützlich gegenüber 21 % bzw. 55 % für die Rohindikatoren, und verbessert als Strategiefilter die Netto-Sharpe nur, weil das Exposure auf 3–13 % sinkt — kein gefilterter Median wird positiv. Die bereinigte Sicht ist trotzdem lehrreich: Sie zeigt direkt, dass die meisten „auffälligen“ Indikatorzustände unter vergleichbaren stochastischen Bedingungen gewöhnlich sind.</p>
+</div>
+
+<h3>7. Welche Behauptungen der technischen Analyse werden gestützt, widerlegt oder bleiben unentscheidbar?</h3>
+<div class="scroll"><table>
+<thead><tr><th>Behauptung</th><th>Urteil</th><th>Beleg</th></tr></thead>
+<tbody>
+<tr><td>ADX &gt; 25 kennzeichnet einen Trend</td><td>widerlegt als Unterscheidungsmerkmal</td><td>41 % der Zeit im Random Walk, 51 % bei permutierten Renditen; Fortsetzung in DI-Richtung 48 %</td></tr>
+<tr><td>EMAs wirken als Unterstützung/Widerstand</td><td>widerlegt</td><td>Halte-Wahrscheinlichkeit real 38,6 % = Random Walk 39,0 %</td></tr>
+<tr><td>Bollinger-Squeeze kündigt einen Ausbruch an</td><td>trivial wahr, nicht informativ</td><td>97 % real, 97,6 % im Random Walk</td></tr>
+<tr><td>RSI &gt; 70 / &lt; 30: überkauft / überverkauft → Umkehr</td><td>intraday gestützt (Richtungswahrscheinlichkeit), ökonomisch widerlegt; 4h/1d unentscheidbar</td><td>repliziert 5m–1h, aber kaum Zusatzinformation gegenüber vergangenen Renditen; RSI-Mean-Reversion-Regel netto negativ</td></tr>
+<tr><td>Trendsignale (MACD &gt; 0, EMA-Ausrichtung, ADX-Trend, Band-Ausbruch) → Fortsetzung</td><td>intraday widerlegt (Gegenrichtung, repliziert); 4h/1d unentscheidbar</td><td>Momentum auf 4h/1d nur in der Entwicklung, nicht im Holdout</td></tr>
+<tr><td>Indikatoren enthalten Information über künftige Volatilität</td><td>gestützt</td><td>Walk-Forward und Holdout, +26 bp ΔR²<sub>OS</sub> über HAR-Benchmark; teils GARCH-Persistenz</td></tr>
+<tr><td>Indikatorregeln sind nach Kosten profitabel</td><td>nicht gestützt</td><td>0 BH-signifikante Netto-Timing-Alphas im Holdout; nicht bewiesen ist, dass es unmöglich ist</td></tr>
+</tbody></table></div>
+
+<p class="cap">Alle Aussagen sind modellrelativ (Nullmodell, Kostenannahmen, lineare Prognosemodelle) und gelten für drei große Krypto-Assets auf einer Börse. Ablehnungen eines Nullmodells identifizieren keinen Marktmechanismus; Nicht-Ablehnungen bei geringer Teststärke sind keine Belege für Abwesenheit.</p>
