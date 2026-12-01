@@ -509,6 +509,18 @@ def tab_B_cond(C):
     return t
 
 
+def tab_B_cond_tf(C, h=5):
+    """Direction probability shift and mean shift per state and timeframe (median over assets)."""
+    C = C[C["horizon"] == h]
+    out = []
+    for tgt, lab in (("sign", "ΔP(up) in Prozentpunkten"), ("ret", "Δ Mittel (std.)")):
+        g = C[C["target"] == tgt].groupby(["state", "timeframe"])["diff_in_mean"].median().unstack()
+        g = g.reindex(columns=[t for t in TFS if t in g.columns]) * (100 if tgt == "sign" else 1)
+        g.columns = [f"{lab} {c}" for c in g.columns]
+        out.append(g)
+    return pd.concat(out, axis=1).reset_index().rename(columns={"state": "Zustand"})
+
+
 def tab_D(useful, Dwf, Dh):
     rows = []
     for (f, t), g in useful.groupby(["indicator", "target"]):
@@ -776,7 +788,9 @@ def build_report(cfg: Config) -> Path:
 <p>Ziele: Rendite (standardisiert), Vorzeichen, absolute Rendite und realisierte Volatilität über 1–20 Kerzen. Mutual Information auf Quintilen (Kanten nur aus Trainingsdaten), Bias-Korrektur und p-Werte über zirkuläre Verschiebungen; bedingte MI gegeben Benchmark-Strata. Nach der Data-Processing-Ungleichung kann ein Indikator nie mehr Information enthalten als seine vollständigen Eingangsdaten; die Frage ist nur, ob er sie kompakt darstellt und ob er über einfache Benchmarks hinausgeht (Experiment D).</p>
 {img(figs.get('mi', {}), 'MI über Horizonte')}
 {table(btab, max_rows=40)}
-<details><summary>Bedingte Erwartungswerte je Indikatorzustand (HAC-Tests)</summary>{table(ctab, max_rows=80)}</details>
+<h3>Richtungswahrscheinlichkeit vs. bedingter Mittelwert je Zeitebene (Horizont 5 Kerzen, Median über Assets)</h3>
+{table(tab_B_cond_tf(d['B_cond_dev']) if d['B_cond_dev'] is not None else None, floatfmt='{:+.3f}')}
+<details><summary>Bedingte Erwartungswerte je Indikatorzustand, gepoolt (HAC-Tests)</summary>{table(ctab, max_rows=80)}</details>
 </div></section>""")
     # D
     dtab = tab_D(useful, d["D_wf"], d["D_hold"]) if useful is not None else None

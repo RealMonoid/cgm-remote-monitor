@@ -47,6 +47,8 @@ def main():
         tabs["B_mi"] = B.tab_B(d["B_mi_dev"], d["B_null"])
     if d["B_cond_dev"] is not None:
         tabs["B_cond"] = B.tab_B_cond(d["B_cond_dev"])
+        for hh in (1, 5, 20):
+            tabs[f"B_cond_tf_h{hh}"] = B.tab_B_cond_tf(d["B_cond_dev"], hh)
     if d["B_mi_holdout"] is not None:
         tabs["B_mi_holdout"] = B.tab_B(d["B_mi_holdout"])
     useful = B.predictive_useful(d["D_wf"], d["D_hold"])
