@@ -178,6 +178,7 @@ def run_series(cfg: Config, df: pd.DataFrame, sym: str, tf: str, mode: str,
         Ys = {tgt: df[f"y_{tgt}_{h}"].to_numpy(float)[valid] for tgt in TARGET_LIST}
         P = {tgt: {k: [] for k in sets} for tgt in TARGET_LIST}
         Yo = {tgt: [] for tgt in TARGET_LIST}
+        Fo = {tgt: [] for tgt in TARGET_LIST}
         for fname, tr, te in folds:
             te_pos = np.where(te[orig])[0]
             if te_pos.size == 0:
@@ -206,6 +207,7 @@ def run_series(cfg: Config, df: pd.DataFrame, sym: str, tf: str, mode: str,
                 ym = ytr.mean()
                 Xy = Xtr.T @ ytr
                 Yo[tgt].append(y[b0:b1])
+                Fo[tgt].append(np.full(n_te, fname, dtype=object))
                 for name, cs in sets.items():
                     if not cs:
                         P[tgt][name].append(np.full(n_te, ym))
@@ -226,7 +228,7 @@ def run_series(cfg: Config, df: pd.DataFrame, sym: str, tf: str, mode: str,
             PP = {k: np.concatenate(v) for k, v in P[tgt].items()}
             if tgt == "sign":
                 PP = {k: np.clip(v, 0.01, 0.99) for k, v in PP.items()}
-            preds_store.append({"h": h, "tgt": tgt, "y": yy, "P": PP})
+            preds_store.append({"h": h, "tgt": tgt, "y": yy, "P": PP, "fold": np.concatenate(Fo[tgt])})
     # metrics + tests
     rows = []
     for st in preds_store:
@@ -259,5 +261,17 @@ def run_series(cfg: Config, df: pd.DataFrame, sym: str, tf: str, mode: str,
             if tgt == "ret":
                 row |= {"r2_vs_zero_unrestricted": perf[u_]["r2_oos_vs_zero"],
                         "hit_rate_unrestricted": perf[u_]["hit_rate"]}
+            # robustness across market phases: Delta R2 within each test fold (year)
+            fl = st["fold"]
+            parts_, npos = [], 0
+            for fn in dict.fromkeys(fl):
+                m_ = fl == fn
+                s0 = np.sum((yy[m_] - PP["B0"][m_]) ** 2)
+                dr = (np.sum((yy[m_] - PP[r_][m_]) ** 2) - np.sum((yy[m_] - PP[u_][m_]) ** 2)) / s0 if s0 > 0 else np.nan
+                parts_.append(f"{fn}:{dr * 1e4:+.2f}")
+                npos += int(dr > 0)
+            row["delta_r2_bp_by_fold"] = ";".join(parts_)
+            row["n_folds_positive"] = npos
+            row["n_folds"] = len(parts_)
             rows.append(row)
     return pd.DataFrame(rows), pd.DataFrame(fold_rows)
