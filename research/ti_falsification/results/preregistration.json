@@ -1361,5 +1361,11 @@
         "Control outputs are written to results/controls/* (tag) so that real-data files are not overwritten."
       ]
     }
-  ]
+  ],
+  "holdout_unlock": {
+    "timestamp_utc": "2026-12-01T06:20:36+00:00",
+    "frozen_code_commit": "8c2e0541c81a609b79c370d2986e2634a2921942",
+    "config_sha256": "343d7ab9d91c0b36d767515325de0796cfc6c5419b5cd2a31ed2ab51e7167a52",
+    "statement": "All analysis code, configuration and decision rules were frozen at this commit before any holdout data were read. The holdout is evaluated exactly once with scripts/run_final_holdout.sh."
+  }
 }
