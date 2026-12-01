@@ -1,0 +1,6 @@
+,Indikator,Keine belastbare Abweichung nachweisbar,Unzureichende statistische Teststärke,Abweichung nur gegenüber einfachen Nullmodellen,Abweichung gegenüber einzelnen anspruchsvolleren Nullmodellen,Robuste Abweichung gegenüber anspruchsvolleren Nullmodellen,streng robust (BY + Holdout),Tests gesamt
+0,ADX,40,78,38,217,2,0,375
+1,BB,43,55,26,230,6,0,360
+2,EMA,125,238,78,359,40,0,840
+3,MACD,54,61,25,127,3,0,270
+4,RSI,45,124,37,266,23,0,495

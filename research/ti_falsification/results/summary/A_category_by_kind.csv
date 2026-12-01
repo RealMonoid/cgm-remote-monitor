@@ -1,0 +1,11 @@
+kind,insufficient_power,no_reliable_deviation,only_vs_simple_nulls,partial_vs_advanced_nulls,robust_vs_advanced_nulls
+autocorrelation,51,86,7,162,9
+distribution_location,38,15,20,135,2
+distribution_scale,33,24,11,114,13
+distribution_shape,48,31,13,99,4
+duration,154,43,75,177,16
+entropy,16,0,8,57,9
+event_frequency,69,42,40,178,16
+signal_success,66,5,6,43,0
+state_frequency,32,29,12,119,3
+transition_probability,49,32,12,115,2
