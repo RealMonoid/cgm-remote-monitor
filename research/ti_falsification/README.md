@@ -12,7 +12,8 @@ nullmodellbereinigten Diagnose-Indikatoren. Weder Wirksamkeit noch Nutzlosigkeit
 negative Ergebnisse sind vollwertige Ergebnisse.
 
 **Bericht:** [`report/report.html`](report/report.html) (eigenständige HTML-Datei, Abbildungen eingebettet,
-helles und dunkles Design). **Ergebnismatrix:** `results/result_matrix.csv` / `.parquet`.
+helles und dunkles Design). **Alle Zahlen ausführlich:** [`report/ERGEBNISSE.md`](report/ERGEBNISSE.md)
+(erzeugt mit `python scripts/write_results_md.py`). **Ergebnismatrix:** `results/result_matrix.csv` / `.parquet`.
 
 ## Ergebnisse in Kürze (alle Experimente ausgeführt, inkl. einmaligem Holdout 2025-01-01 bis 2026-11-30)
 
