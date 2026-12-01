@@ -105,7 +105,8 @@ def stage_e(cfg: Config, series, part: str, run_nulls: bool = True, tag: str = "
         seg = get_part(cfg, sym, tf, part)
         cm = cfg["economic"]["sol_spread_mult"] if sym.startswith("SOL") else 1.0
         # warm-up: indicators are computed on the segment with its own warm-up (identical to surrogates)
-        res = exp_e.evaluate_rules(*ohlc_arrays(seg), p, tf, cfg["economic"]["cost_scenarios"], p["warmup"], cm)
+        res, _ = exp_e.evaluate_rules(*ohlc_arrays(seg), p, tf, cfg["economic"]["cost_scenarios"], p["warmup"], cm,
+                                      return_paths=True)
         nullv = {}
         if run_nulls:
             for m in E_NULLS:

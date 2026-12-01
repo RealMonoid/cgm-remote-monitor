@@ -154,7 +154,8 @@ def result_matrix(cfg, d, clsA, useful) -> pd.DataFrame:
             "signal": U["comparison"] + " [" + U["target"] + "]", "signal_type": "Prognose " + U["target"],
             "asset": U["asset"], "timeframe": U["timeframe"], "null_model": "genestete Benchmark (Clark-West)",
             "horizon": U["horizon"], "effect_size": U["delta_r2"], "effect_size_type": "ΔR²_OS walk-forward",
-            "ci_lo": np.nan, "ci_hi": np.nan, "p_value": U["p_value"], "q_bh": U["q_bh"], "q_by": by(U["p_value"].to_numpy()),
+            "ci_lo": U["delta_r2_ci_lo"] if "delta_r2_ci_lo" in U else np.nan,
+            "ci_hi": U["delta_r2_ci_hi"] if "delta_r2_ci_hi" in U else np.nan, "p_value": U["p_value"], "q_bh": U["q_bh"], "q_by": by(U["p_value"].to_numpy()),
             "oos_robustness": np.where(U["useful_hold"].isna(), "Holdout nicht ausgeführt",
                                        np.where(U["useful_hold"] == True, "Holdout bestätigt", "Holdout nicht bestätigt")),  # noqa: E712
             "economic_relevance": "s. E",
@@ -174,7 +175,9 @@ def result_matrix(cfg, d, clsA, useful) -> pd.DataFrame:
                 "experiment": f"E: Handelsregel ({part})", "indicator": E["rule"].str.split("_").str[0].replace({"BB": "BB"}),
                 "signal": E["rule"], "signal_type": "Long/Flat-Regel", "asset": E["asset"], "timeframe": E["timeframe"],
                 "null_model": m, "horizon": np.nan, "effect_size": E["timing_alpha_ann"],
-                "effect_size_type": "Timing-Alpha p.a. (brutto)", "ci_lo": np.nan, "ci_hi": np.nan,
+                "effect_size_type": "Timing-Alpha p.a. (brutto)",
+                "ci_lo": E["timing_alpha_ci_lo"] if "timing_alpha_ci_lo" in E else np.nan,
+                "ci_hi": E["timing_alpha_ci_hi"] if "timing_alpha_ci_hi" in E else np.nan,
                 "p_value": E[col], "q_bh": bh(E[col].to_numpy()), "q_by": by(E[col].to_numpy()),
                 "oos_robustness": part, "economic_relevance": econ,
                 "category": np.where(econ != "nein", "Nach Kosten nachweisbarer ökonomischer Nutzen", None)}))

@@ -109,6 +109,17 @@ def nw_mean_t(f, lag):
     return m / se
 
 
+def delta_r2_ci(y, f_restricted, f_unrestricted, f_b0, lag, z=1.96):
+    """95% HAC confidence interval of the realised OOS Delta R^2 = (SSE_r - SSE_u) / SSE_B0."""
+    d = (y - f_restricted) ** 2 - (y - f_unrestricted) ** 2
+    sse0 = np.sum((y - f_b0) ** 2)
+    m = d.mean()
+    t = nw_mean_t(d, max(1, lag))
+    se = abs(m / t) if t != 0 and np.isfinite(t) else np.nan
+    k = d.size / sse0 if sse0 > 0 else np.nan
+    return float((m - z * se) * k), float((m + z * se) * k)
+
+
 def clark_west(y, f_restricted, f_unrestricted, lag):
     e1 = y - f_restricted
     e2 = y - f_unrestricted
@@ -255,6 +266,7 @@ def run_series(cfg: Config, df: pd.DataFrame, sym: str, tf: str, mode: str,
                           "cw_t": t, "p_value": p,
                           "r2_unrestricted": perf[u_]["r2_oos_vs_B0"], "r2_restricted": perf[r_]["r2_oos_vs_B0"],
                           "delta_r2": perf[u_]["r2_oos_vs_B0"] - perf[r_]["r2_oos_vs_B0"]}
+            row["delta_r2_ci_lo"], row["delta_r2_ci_hi"] = delta_r2_ci(yy, PP[r_], PP[u_], PP["B0"], h)
             if tgt == "sign":
                 row |= {"auc_unrestricted": perf[u_]["auc"], "auc_restricted": perf[r_]["auc"],
                         "delta_logloss": perf[r_]["logloss"] - perf[u_]["logloss"]}

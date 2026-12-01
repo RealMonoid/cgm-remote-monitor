@@ -97,6 +97,13 @@ def evaluate_rules(o, h, l, c, p: dict, tf: str, costs: dict, warmup: int, cost_
         res = {}
         res["exposure"] = float(pos.mean())
         res["timing_alpha_ann"] = float((gross.mean() - pos.mean() * ret.mean()) * per_year)
+        if return_paths:  # HAC (Newey-West, lag 20) 95% CI of the timing alpha (influence function of the covariance)
+            from .exp_d import nw_mean_t
+            u = (pos - pos.mean()) * (ret - ret.mean())
+            t = nw_mean_t(u, 20)
+            se = abs(u.mean() / t) if t != 0 and np.isfinite(t) else np.nan
+            res["timing_alpha_ci_lo"] = float((u.mean() - 1.96 * se) * per_year)
+            res["timing_alpha_ci_hi"] = float((u.mean() + 1.96 * se) * per_year)
         sd = gross.std()
         res["sharpe_gross"] = float(gross.mean() / sd * np.sqrt(per_year)) if sd > 0 else 0.0
         for scen, cst in costs.items():
