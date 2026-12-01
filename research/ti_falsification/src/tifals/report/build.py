@@ -169,8 +169,10 @@ def result_matrix(cfg, d, clsA, useful) -> pd.DataFrame:
             col = f"timing_alpha_ann_p_{m}"
             if col not in E:
                 continue
-            econ = np.where((E[f"timing_alpha_ann_p_{m}"] < 0.05) & (E["net_timing_alpha_base_ann"] > 0)
-                            & (E["sharpe_net_base"] > 0), "netto positiv & signifikant", "nein")
+            q_ = bh(E[col].to_numpy())
+            raw_ok = (E[col].to_numpy() < 0.05) & (E["net_timing_alpha_base_ann"].to_numpy() > 0)
+            econ = np.where(raw_ok & (q_ < 0.05), "Netto-Timing-Alpha > 0, BH-signifikant",
+                            np.where(raw_ok, "nur roh p<0,05 (nach BH nicht signifikant)", "nein"))
             rows.append(pd.DataFrame({
                 "experiment": f"E: Handelsregel ({part})", "indicator": E["rule"].str.split("_").str[0].replace({"BB": "BB"}),
                 "signal": E["rule"], "signal_type": "Long/Flat-Regel", "asset": E["asset"], "timeframe": E["timeframe"],
@@ -180,7 +182,8 @@ def result_matrix(cfg, d, clsA, useful) -> pd.DataFrame:
                 "ci_hi": E["timing_alpha_ci_hi"] if "timing_alpha_ci_hi" in E else np.nan,
                 "p_value": E[col], "q_bh": bh(E[col].to_numpy()), "q_by": by(E[col].to_numpy()),
                 "oos_robustness": part, "economic_relevance": econ,
-                "category": np.where(econ != "nein", "Nach Kosten nachweisbarer ökonomischer Nutzen", None)}))
+                "category": np.where((econ == "Netto-Timing-Alpha > 0, BH-signifikant") & (part == "holdout"),
+                                     "Nach Kosten nachweisbarer ökonomischer Nutzen", None)}))
     M = pd.concat(rows, ignore_index=True) if rows else pd.DataFrame()
     return M
 
@@ -688,9 +691,9 @@ def build_report(cfg: Config) -> Path:
 <p class="lede">EMA, RSI, MACD, Bollinger-Bänder und ADX auf BTC, ETH und SOL (Binance Spot, 5m bis 1d) gegen eine Hierarchie stochastischer Nullmodelle, mit Out-of-Sample-Prüfung und Kostenrechnung.</p>
 <div class="kpis">
 <div class="kpi"><b>15</b><span>Zeitreihen (3 Assets × 5 Zeitebenen)</span></div>
-<div class="kpi"><b>{n_bars / 1e6:.2f} Mio.</b><span>validierte Kerzen</span></div>
-<div class="kpi"><b>{n_sur / 1e3:,.0f} Tsd.</b><span>simulierte Surrogat-Pfade</span></div>
-<div class="kpi"><b>{n_tests:,}</b><span>Zeilen der Ergebnismatrix</span></div>
+<div class="kpi"><b>{f"{n_bars / 1e6:.2f}".replace(".", ",")} Mio.</b><span>validierte Kerzen</span></div>
+<div class="kpi"><b>{f"{n_sur / 1e3:,.0f}".replace(",", ".")} Tsd.</b><span>simulierte Surrogat-Pfade</span></div>
+<div class="kpi"><b>{f"{n_tests:,}".replace(",", ".")}</b><span>Zeilen der Ergebnismatrix</span></div>
 <div class="kpi"><b>{hold}</b><span>finaler Holdout (ab 2025-01-01)</span></div>
 </div>
 <nav class="toc"><a href="#kurz">0 Kurzfassung</a><br><a href="#design">1 Design</a><br><a href="#daten">2 Daten</a><br><a href="#nullmodelle">3 Nullmodelle</a><br><a href="#kontrollen">4 Kontrollen</a><br><a href="#expa">5 Experiment A</a><br><a href="#expc">6 Experiment C</a><br><a href="#expb">7 Experiment B</a><br><a href="#expd">8 Experiment D</a><br><a href="#expe">9 Experiment E</a><br><a href="#expf">10 Experiment F</a><br><a href="#matrix">11 Ergebnismatrix</a><br><a href="#grenzen">12 Grenzen</a><br><a href="#repro">13 Reproduzierbarkeit</a></nav>
@@ -857,6 +860,8 @@ bash scripts/run_final_holdout.sh            # einmaliger, eingefrorener Holdout
 python scripts/run.py report</pre>
 <p>Master-Seed {cfg.seed}; alle Teil-Seeds deterministisch aus (Seed, Experiment, Asset, Zeitebene, Segment, Modell, Simulationsindex) abgeleitet, daher unabhängig von Parallelisierung. Konfigurations-Hash bei Registrierung: <code>{html.escape(str(d['prereg'].get('config_sha256', '–'))[:16])}…</code>, Code-Commit <code>{html.escape(str(d['prereg'].get('code_commit_at_registration', '–'))[:10])}</code>.</p>
 <h3>Amendments zur Präregistrierung</h3><ol>{am_html}</ol>
+<h3>Holdout-Freigabe</h3><p>{html.escape(str(d['prereg'].get('holdout_unlock', {}).get('timestamp_utc', 'nicht freigegeben')))} — eingefrorener Code-Commit <code>{html.escape(str(d['prereg'].get('holdout_unlock', {}).get('frozen_code_commit', '–'))[:10])}</code>. Der Holdout wurde genau einmal ausgewertet.</p>
+<ul>{''.join('<li>' + html.escape(n['note']) + '</li>' for n in d['prereg'].get('post_freeze_notes', []))}</ul>
 </div></section>""")
     doc = f"""<title>Indikator-Falsifikation</title>
 <meta name="claude:viewport-fit-sides" content="cover">

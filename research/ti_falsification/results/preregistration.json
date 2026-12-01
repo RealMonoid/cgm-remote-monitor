@@ -1367,5 +1367,17 @@
     "frozen_code_commit": "8c2e0541c81a609b79c370d2986e2634a2921942",
     "config_sha256": "343d7ab9d91c0b36d767515325de0796cfc6c5419b5cd2a31ed2ab51e7167a52",
     "statement": "All analysis code, configuration and decision rules were frozen at this commit before any holdout data were read. The holdout is evaluated exactly once with scripts/run_final_holdout.sh."
-  }
+  },
+  "post_freeze_notes": [
+    {
+      "timestamp_utc": "2026-12-01T14:54:58+00:00",
+      "note": "The Experiment A development-data analysis file had been produced by a process started before amendment 2 and therefore contained empirical p-values only. After the holdout run, the unchanged development checkpoints were re-analysed with the frozen code (commit recorded in holdout_unlock); no simulation was re-run and no method was changed. Report/presentation code (src/tifals/report) and the storage format of a development-only table were edited after the freeze; no analysis code was changed.",
+      "code_diff_vs_frozen_commit": [
+        "research/ti_falsification/src/tifals/experiments/stages.py |  2 +-",
+        " research/ti_falsification/src/tifals/report/build.py       | 11 +++++++----",
+        " research/ti_falsification/src/tifals/report/figures.py     |  7 ++++---",
+        " 3 files changed, 12 insertions(+), 8 deletions(-)"
+      ]
+    }
+  ]
 }

@@ -14,6 +14,25 @@ negative Ergebnisse sind vollwertige Ergebnisse.
 **Bericht:** [`report/report.html`](report/report.html) (eigenständige HTML-Datei, Abbildungen eingebettet,
 helles und dunkles Design). **Ergebnismatrix:** `results/result_matrix.csv` / `.parquet`.
 
+## Ergebnisse in Kürze (alle Experimente ausgeführt, inkl. einmaligem Holdout 2025-01-01 bis 2026-11-30)
+
+| Forschungsfrage | Antwort (Details und Zahlen im Bericht) |
+|---|---|
+| Gleiche Muster auf realen und zufälligen Reihen? | Ja, für die typischen Interpretationen aller fünf Indikatoren: ADX > 25 („Trend“) 41 % der Zeit im Gauß-Random-Walk (real 49 %, Permutation 51 %); EMA-„Support“ hält real 38,6 % vs. 39,0 % im Random Walk; RSI > 70 4,6 % vs. 4,9 %; Signal-Trefferquoten 48–51 % real wie unter allen Nullmodellen. Auf 1d ist praktisch nichts unterscheidbar (meist zu geringe Teststärke). |
+| Was verschwindet bei realistischeren Nullmodellen? | Ablehnungsanteile fallen von 37–61 % (M0/M1) auf 5–23 % (Block-Bootstrap L=100) und 0–7 % (L=500): reale Abweichungen sind kurzreichweitig (< ~100 Kerzen), nicht die langen Trends der Indikatoren. |
+| Was bleibt robust? | 79 von 2 340 Fällen gegen alle anspruchsvollen Nullmodelle (71 auf 5m), 6 streng robust (BY + Holdout), alle 5m: kurzfristige Mean Reversion (RSI-Entropie, %B-Streuung). |
+| Prognostischer Zusatznutzen ggü. Benchmark? | Rendite: nein (2/450). Richtung: replizierte, aber winzige konträre Struktur intraday, kaum über vergangene Renditen hinaus (AUC 0,5267 → 0,5275). Volatilität: ja, 192/450 Vergleiche, +26 bp ΔR²_OS im Holdout (v. a. EMA, Bollinger, RSI). |
+| Ökonomisch nach Kosten? | Nein: 0 von 105 Regel-Serien mit BH-signifikantem Netto-Timing-Alpha im Holdout. |
+| Nullmodellbereinigte Indikatoren besser? | Nein: kalibriert, aber weniger informativ als Rohindikatoren; als Filter nur weniger Handel. |
+
+## Rechenumfang (tatsächlich ausgeführt)
+
+* Experiment A: 1 000 Surrogate je Serie und Nullmodell (4h/1d: 10 000), 8 Nullmodelle, Entwicklungs- und Holdout-Segment,
+  plus 200 Block-Bootstrap-Replikationen: zusammen ≈ 1,18 Mio. simulierte OHLC-Pfade
+  (Entwicklung 7 943 s, Holdout 4 929 s Wandzeit auf 4 Kernen).
+* Experiment E: 500 Surrogate je Serie, Segment und Nullmodell (M1, M2_L100, M3). Kontrollen: 300 je Nullmodell.
+* Nicht ausgeführt: 10 000 Surrogate für 5m–1h (Rechenzeit; 1 000 verwendet), nichtlineare Prognosemodelle in D.
+
 ## Inhalt
 
 ```
