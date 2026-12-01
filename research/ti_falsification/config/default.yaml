@@ -1,0 +1,113 @@
+# =====================================================================
+# Pre-registered configuration of the falsification study.
+# All parameters, event definitions, null models, splits and decision
+# thresholds are fixed here BEFORE any result is inspected.
+# Changing any value invalidates the pre-registration hash stored in
+# results/preregistration.json.
+# =====================================================================
+project:
+  name: ti-falsification
+  seed: 20261201                     # master seed; all child seeds are derived deterministically
+  cutoff_utc: "2026-12-01T00:00:00Z" # exclusive upper bound; only candles closed before this are used
+
+paths:                               # relative to the project root (research/ti_falsification)
+  raw: data/raw
+  clean: data/clean
+  checkpoints: checkpoints
+  results: results
+  figures: report/figures
+  report: report
+
+data:
+  assets: [BTCUSDT, ETHUSDT, SOLUSDT]
+  timeframes: [5m, 15m, 1h, 4h, 1d]
+  bulk_url: https://data.binance.vision/data/spot
+  s3_list_url: https://s3-ap-northeast-1.amazonaws.com/data.binance.vision
+  rest_url: https://data-api.binance.vision/api/v3/klines
+  rest_crosscheck_bars: 1000         # last N bars re-downloaded from REST and compared with bulk archives
+  outlier_robust_z: 15.0             # |r - median| / (1.4826*MAD) above this is flagged (not removed)
+  max_download_workers: 8
+
+# Chronological splits (calendar based, identical for all series).
+# dev      : model calibration + Experiment A/C primary analysis
+# valid    : walk-forward validation region (Experiment B/D/E development)
+# holdout  : untouched until the final, frozen run
+splits:
+  dev_end: "2023-01-01"
+  valid_end: "2025-01-01"
+  walk_forward_test_years: [2021, 2022, 2023, 2024]
+  min_train_bars: 1500
+
+indicators:
+  ema: [20, 50, 200]
+  rsi: 14
+  macd: [12, 26, 9]
+  bb_n: 20
+  bb_k: 2.0
+  adx: 14
+  vol_span: 100            # EWMA span (bars) of the causal return-volatility used for normalisation
+  warmup: 600              # bars discarded before any statistic is computed (3 x longest EMA)
+
+events:
+  rsi_low: 30.0
+  rsi_high: 70.0
+  adx_trend: 25.0
+  adx_notrend: 20.0
+  bb_squeeze_lookback: 120   # bandwidth at a new 120-bar low  -> compression event
+  bb_expansion_lookback: 120 # bandwidth at a new 120-bar high -> expansion event
+  macd_extreme_z: 2.0        # |hist| > 2 x causal RMS(hist, 100 bars)
+  macd_extreme_window: 100
+  support_touch_horizon: 5   # EMA "support": low <= EMA <= close, price stays above EMA for 5 bars
+  signal_followthrough: 10   # horizon (bars) of the "signal success" statistics in Experiment C
+
+nulls:
+  models: [M0, M1, M2_L10, M2_L100, M2_L500, M3, M4, M5]
+  simple: [M0, M1]                       # used for the result classification
+  advanced: [M2_L100, M3, M4, M5]
+  n_sim: 1000                            # surrogates per series and null model
+  n_sim_final_small: 10000               # used for 4h and 1d where computationally feasible
+  n_sim_final_small_timeframes: [4h, 1d]
+  n_boot: 200                            # moving-block bootstrap replications of the real series (CIs)
+  boot_block_frac: 0.02                  # block length = max(100, frac * n)
+  iaaft_max_iter: 30                      # spectral error < 0.3% after 30 iterations (checked on BTC 1h/5m dev)
+  garch_dist: t
+  ohlc_zbins: 40                         # standardised-return bins for conditional bar-shape resampling
+  ohlc_vol_span: 20                      # EWMA span of the volatility used to standardise bar shapes
+
+stats:
+  alpha: 0.05
+  hist_bins: 100
+  power_z: 2.8               # z_{0.975}+z_{0.80}: minimal detectable effect = 2.8 * sd_null
+  robust_min_assets: 2       # a robust deviation must replicate with the same sign in >= 2 of 3 assets
+
+predictive:
+  horizons: [1, 3, 5, 10, 20]
+  mi_bins: 5                 # quantile bins (thresholds estimated on training data only)
+  mi_shifts: 200             # circular-shift surrogates for MI bias correction and p-values
+  cmi_perms: 100             # within-stratum permutations for CMI
+  ridge_alpha: 1.0
+  logit_C: 1.0
+  nw_lag_mult: 1             # Newey-West lag = h * mult
+
+economic:
+  execution_delay_bars: 1    # signal at close t, execution at open t+1
+  cost_scenarios:            # one-way costs in basis points
+    low:  {fee: 7.5, half_spread: 1.0, slippage: 1.0}
+    base: {fee: 10.0, half_spread: 2.0, slippage: 3.0}
+    high: {fee: 10.0, half_spread: 5.0, slippage: 10.0}
+  sol_spread_mult: 2.0       # SOL spreads/slippage assumed twice as wide
+  n_sim_null: 500            # null-model surrogates per series for strategy null distributions
+  allow_short: false         # spot only: long/flat. Short selling is NOT modelled.
+
+nulladj:
+  null_model: M3             # pre-chosen reference null for the diagnostic indicators
+  window: 100                # rolling window of the diagnostic statistic
+  sim_bars: 400000           # length of the long simulated reference path (per series)
+  vol_state_bins: 5
+  z_flag: 1.96
+
+controls:
+  length: 20000
+  n_sim: 300
+  ar_phi: [0.05, -0.05]
+  garch: {omega: 0.02, alpha: 0.08, beta: 0.9, nu: 5.0}

@@ -1,0 +1,11 @@
+# Small technical smoke test: tiny simulation counts, separate checkpoint/result folders.
+paths:
+  checkpoints: checkpoints_smoke
+  results: results_smoke
+  figures: results_smoke/figures
+nulls:
+  n_sim: 40
+  n_sim_final_small: 40
+  n_boot: 20
+controls:
+  n_sim: 40

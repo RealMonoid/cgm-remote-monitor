@@ -1,0 +1,1962 @@
+{
+  "series": [
+    {
+      "symbol": "BTCUSDT",
+      "timeframe": "5m",
+      "n_raw_rows": 975433,
+      "n_microsecond_timestamps_converted": 201312,
+      "n_duplicate_rows": 0,
+      "n_duplicate_conflicting": 0,
+      "n_misaligned_timestamps": 257,
+      "n_incomplete_or_after_cutoff": 0,
+      "n_ohlc_inconsistent": 0,
+      "n_nonpositive": 0,
+      "n_zero_trade_bars_removed": 928,
+      "first_open": "2017-08-17T04:00:00+00:00",
+      "last_open": "2026-11-30T23:55:00+00:00",
+      "n_bars": 974248,
+      "n_expected_grid": 977136,
+      "n_missing_bars": 2888,
+      "pct_missing": 0.29555762964418464,
+      "n_gaps": 604,
+      "largest_gaps": [
+        {
+          "after": "2018-02-08T00:20:00+00:00",
+          "missing_bars": 646,
+          "hours": 53.833333333333336
+        },
+        {
+          "after": "2018-06-26T01:55:00+00:00",
+          "missing_bars": 120,
+          "hours": 10.0
+        },
+        {
+          "after": "2019-05-15T02:55:00+00:00",
+          "missing_bars": 120,
+          "hours": 10.0
+        },
+        {
+          "after": "2019-08-15T01:55:00+00:00",
+          "missing_bars": 96,
+          "hours": 8.0
+        },
+        {
+          "after": "2018-07-04T00:15:00+00:00",
+          "missing_bars": 92,
+          "hours": 7.666666666666667
+        },
+        {
+          "after": "2017-09-06T15:50:00+00:00",
+          "missing_bars": 85,
+          "hours": 7.083333333333333
+        },
+        {
+          "after": "2018-11-14T01:55:00+00:00",
+          "missing_bars": 84,
+          "hours": 7.0
+        },
+        {
+          "after": "2019-03-12T01:55:00+00:00",
+          "missing_bars": 72,
+          "hours": 6.0
+        },
+        {
+          "after": "2020-02-19T11:30:00+00:00",
+          "missing_bars": 71,
+          "hours": 5.916666666666667
+        },
+        {
+          "after": "2021-04-25T03:55:00+00:00",
+          "missing_bars": 57,
+          "hours": 4.75
+        }
+      ],
+      "n_return_outliers_flagged": 1691,
+      "return_outliers_top": [
+        {
+          "time": "2020-03-13T02:35:00+00:00",
+          "log_return": 0.16914214536807393,
+          "robust_z": 150.26345834973606,
+          "across_gap": false
+        },
+        {
+          "time": "2018-02-10T06:15:00+00:00",
+          "log_return": 0.12983045599826326,
+          "robust_z": 115.33951680090614,
+          "across_gap": true
+        },
+        {
+          "time": "2020-03-12T10:55:00+00:00",
+          "log_return": -0.10786780221238246,
+          "robust_z": 95.82820987487202,
+          "across_gap": false
+        },
+        {
+          "time": "2021-09-07T15:05:00+00:00",
+          "log_return": -0.10414502834112227,
+          "robust_z": 92.52095091033496,
+          "across_gap": false
+        },
+        {
+          "time": "2021-05-19T13:05:00+00:00",
+          "log_return": -0.102001503523649,
+          "robust_z": 90.61667417651972,
+          "across_gap": false
+        },
+        {
+          "time": "2023-08-17T21:40:00+00:00",
+          "log_return": -0.0906770984014944,
+          "robust_z": 80.55623493055042,
+          "across_gap": false
+        },
+        {
+          "time": "2021-05-19T13:15:00+00:00",
+          "log_return": 0.08986608125740503,
+          "robust_z": 79.8357389206021,
+          "across_gap": false
+        },
+        {
+          "time": "2019-06-26T20:40:00+00:00",
+          "log_return": -0.08349291853976304,
+          "robust_z": 74.17391248169464,
+          "across_gap": false
+        },
+        {
+          "time": "2017-12-10T23:00:00+00:00",
+          "log_return": 0.08272083434736288,
+          "robust_z": 73.48800394816656,
+          "across_gap": false
+        },
+        {
+          "time": "2020-05-10T00:15:00+00:00",
+          "log_return": -0.0793585763230702,
+          "robust_z": 70.50102209633454,
+          "across_gap": false
+        }
+      ],
+      "max_intrabar_log_range": 0.18830959863857732,
+      "n_flat_bars_H_eq_L": 1245,
+      "rest_crosscheck": {
+        "n_compared": 1000,
+        "max_rel_dev_ohlc": 0.0,
+        "n_rest_only": 0
+      },
+      "archives": {
+        "n": 141,
+        "problems": []
+      }
+    },
+    {
+      "symbol": "BTCUSDT",
+      "timeframe": "15m",
+      "n_raw_rows": 325150,
+      "n_microsecond_timestamps_converted": 67104,
+      "n_duplicate_rows": 0,
+      "n_duplicate_conflicting": 0,
+      "n_misaligned_timestamps": 96,
+      "n_incomplete_or_after_cutoff": 0,
+      "n_ohlc_inconsistent": 0,
+      "n_nonpositive": 0,
+      "n_zero_trade_bars_removed": 56,
+      "first_open": "2017-08-17T04:00:00+00:00",
+      "last_open": "2026-11-30T23:45:00+00:00",
+      "n_bars": 324998,
+      "n_expected_grid": 325712,
+      "n_missing_bars": 714,
+      "pct_missing": 0.21921206464606768,
+      "n_gaps": 73,
+      "largest_gaps": [
+        {
+          "after": "2018-02-08T00:00:00+00:00",
+          "missing_bars": 216,
+          "hours": 54.0
+        },
+        {
+          "after": "2018-06-26T01:45:00+00:00",
+          "missing_bars": 40,
+          "hours": 10.0
+        },
+        {
+          "after": "2019-05-15T02:45:00+00:00",
+          "missing_bars": 40,
+          "hours": 10.0
+        },
+        {
+          "after": "2019-08-15T01:45:00+00:00",
+          "missing_bars": 32,
+          "hours": 8.0
+        },
+        {
+          "after": "2018-07-04T00:00:00+00:00",
+          "missing_bars": 31,
+          "hours": 7.75
+        },
+        {
+          "after": "2017-09-06T15:30:00+00:00",
+          "missing_bars": 29,
+          "hours": 7.25
+        },
+        {
+          "after": "2018-11-14T01:45:00+00:00",
+          "missing_bars": 28,
+          "hours": 7.0
+        },
+        {
+          "after": "2019-03-12T01:45:00+00:00",
+          "missing_bars": 24,
+          "hours": 6.0
+        },
+        {
+          "after": "2020-02-19T11:15:00+00:00",
+          "missing_bars": 24,
+          "hours": 6.0
+        },
+        {
+          "after": "2021-04-25T03:45:00+00:00",
+          "missing_bars": 19,
+          "hours": 4.75
+        }
+      ],
+      "n_return_outliers_flagged": 512,
+      "return_outliers_top": [
+        {
+          "time": "2020-03-13T02:30:00+00:00",
+          "log_return": 0.20399153696296146,
+          "robust_z": 105.25696294954588,
+          "across_gap": false
+        },
+        {
+          "time": "2018-02-10T06:15:00+00:00",
+          "log_return": 0.14881792818707318,
+          "robust_z": 76.78679154874972,
+          "across_gap": true
+        },
+        {
+          "time": "2019-06-26T20:30:00+00:00",
+          "log_return": -0.14124089715189037,
+          "robust_z": 72.88666025059626,
+          "across_gap": false
+        },
+        {
+          "time": "2020-03-12T10:30:00+00:00",
+          "log_return": -0.1268892732374276,
+          "robust_z": 65.48106903063095,
+          "across_gap": false
+        },
+        {
+          "time": "2021-05-19T13:30:00+00:00",
+          "log_return": 0.10726282646719199,
+          "robust_z": 55.343915239024604,
+          "across_gap": false
+        },
+        {
+          "time": "2020-03-13T01:45:00+00:00",
+          "log_return": -0.10082698471663853,
+          "robust_z": 52.03264980001989,
+          "across_gap": false
+        },
+        {
+          "time": "2023-08-17T21:30:00+00:00",
+          "log_return": -0.09408731413613758,
+          "robust_z": 48.554907798564656,
+          "across_gap": false
+        },
+        {
+          "time": "2020-05-10T00:15:00+00:00",
+          "log_return": -0.09285771746366933,
+          "robust_z": 47.92042278307083,
+          "across_gap": false
+        },
+        {
+          "time": "2018-01-16T22:30:00+00:00",
+          "log_return": 0.09080344124145867,
+          "robust_z": 46.85069667085392,
+          "across_gap": false
+        },
+        {
+          "time": "2019-09-24T19:30:00+00:00",
+          "log_return": -0.08784193018322028,
+          "robust_z": 45.33222297608769,
+          "across_gap": false
+        }
+      ],
+      "max_intrabar_log_range": 0.21781329436836092,
+      "n_flat_bars_H_eq_L": 87,
+      "rest_crosscheck": {
+        "n_compared": 1000,
+        "max_rel_dev_ohlc": 0.0,
+        "n_rest_only": 0
+      },
+      "archives": {
+        "n": 141,
+        "problems": []
+      }
+    },
+    {
+      "symbol": "BTCUSDT",
+      "timeframe": "1h",
+      "n_raw_rows": 81301,
+      "n_microsecond_timestamps_converted": 16776,
+      "n_duplicate_rows": 0,
+      "n_duplicate_conflicting": 0,
+      "n_misaligned_timestamps": 57,
+      "n_incomplete_or_after_cutoff": 0,
+      "n_ohlc_inconsistent": 0,
+      "n_nonpositive": 0,
+      "n_zero_trade_bars_removed": 0,
+      "first_open": "2017-08-17T04:00:00+00:00",
+      "last_open": "2026-11-30T23:00:00+00:00",
+      "n_bars": 81244,
+      "n_expected_grid": 81428,
+      "n_missing_bars": 184,
+      "pct_missing": 0.22596649801051236,
+      "n_gaps": 31,
+      "largest_gaps": [
+        {
+          "after": "2018-02-07T23:00:00+00:00",
+          "missing_bars": 76,
+          "hours": 76.0
+        },
+        {
+          "after": "2018-06-26T01:00:00+00:00",
+          "missing_bars": 10,
+          "hours": 10.0
+        },
+        {
+          "after": "2019-05-15T02:00:00+00:00",
+          "missing_bars": 10,
+          "hours": 10.0
+        },
+        {
+          "after": "2017-09-06T14:00:00+00:00",
+          "missing_bars": 8,
+          "hours": 8.0
+        },
+        {
+          "after": "2018-07-03T23:00:00+00:00",
+          "missing_bars": 8,
+          "hours": 8.0
+        },
+        {
+          "after": "2019-08-15T01:00:00+00:00",
+          "missing_bars": 8,
+          "hours": 8.0
+        },
+        {
+          "after": "2018-11-14T01:00:00+00:00",
+          "missing_bars": 7,
+          "hours": 7.0
+        },
+        {
+          "after": "2019-03-12T01:00:00+00:00",
+          "missing_bars": 6,
+          "hours": 6.0
+        },
+        {
+          "after": "2020-02-19T10:00:00+00:00",
+          "missing_bars": 6,
+          "hours": 6.0
+        },
+        {
+          "after": "2021-08-13T00:00:00+00:00",
+          "missing_bars": 5,
+          "hours": 5.0
+        }
+      ],
+      "n_return_outliers_flagged": 114,
+      "return_outliers_top": [
+        {
+          "time": "2020-03-12T10:00:00+00:00",
+          "log_return": -0.20103321417478348,
+          "robust_z": 54.38045004003955,
+          "across_gap": false
+        },
+        {
+          "time": "2020-03-12T23:00:00+00:00",
+          "log_return": -0.1897074085603716,
+          "robust_z": 51.31772016847517,
+          "across_gap": false
+        },
+        {
+          "time": "2020-03-13T02:00:00+00:00",
+          "log_return": 0.16028033154146293,
+          "robust_z": 43.32613500481188,
+          "across_gap": false
+        },
+        {
+          "time": "2017-09-15T12:00:00+00:00",
+          "log_return": 0.13173121212037397,
+          "robust_z": 35.60586822338625,
+          "across_gap": false
+        },
+        {
+          "time": "2020-03-15T21:00:00+00:00",
+          "log_return": 0.12954553067876162,
+          "robust_z": 35.01481518320059,
+          "across_gap": false
+        },
+        {
+          "time": "2020-03-13T01:00:00+00:00",
+          "log_return": -0.11944939989628622,
+          "robust_z": 32.31851523966118,
+          "across_gap": false
+        },
+        {
+          "time": "2017-09-15T14:00:00+00:00",
+          "log_return": 0.11777708329314684,
+          "robust_z": 31.832385908236578,
+          "across_gap": false
+        },
+        {
+          "time": "2021-01-29T08:00:00+00:00",
+          "log_return": 0.11614521215272866,
+          "robust_z": 31.391094519486025,
+          "across_gap": false
+        },
+        {
+          "time": "2017-09-05T02:00:00+00:00",
+          "log_return": 0.11325715551913262,
+          "robust_z": 30.610104837725224,
+          "across_gap": false
+        },
+        {
+          "time": "2018-01-17T16:00:00+00:00",
+          "log_return": 0.10879034670706744,
+          "robust_z": 29.402188222780794,
+          "across_gap": false
+        }
+      ],
+      "max_intrabar_log_range": 0.3330647263660969,
+      "n_flat_bars_H_eq_L": 0,
+      "rest_crosscheck": {
+        "n_compared": 1000,
+        "max_rel_dev_ohlc": 0.0,
+        "n_rest_only": 0
+      },
+      "archives": {
+        "n": 141,
+        "problems": []
+      }
+    },
+    {
+      "symbol": "BTCUSDT",
+      "timeframe": "4h",
+      "n_raw_rows": 20340,
+      "n_microsecond_timestamps_converted": 4194,
+      "n_duplicate_rows": 0,
+      "n_duplicate_conflicting": 0,
+      "n_misaligned_timestamps": 19,
+      "n_incomplete_or_after_cutoff": 0,
+      "n_ohlc_inconsistent": 0,
+      "n_nonpositive": 0,
+      "n_zero_trade_bars_removed": 0,
+      "first_open": "2017-08-17T04:00:00+00:00",
+      "last_open": "2026-11-30T20:00:00+00:00",
+      "n_bars": 20321,
+      "n_expected_grid": 20357,
+      "n_missing_bars": 36,
+      "pct_missing": 0.17684334626909662,
+      "n_gaps": 20,
+      "largest_gaps": [
+        {
+          "after": "2018-02-08T00:00:00+00:00",
+          "missing_bars": 7,
+          "hours": 28.0
+        },
+        {
+          "after": "2018-06-25T20:00:00+00:00",
+          "missing_bars": 3,
+          "hours": 12.0
+        },
+        {
+          "after": "2019-05-14T20:00:00+00:00",
+          "missing_bars": 3,
+          "hours": 12.0
+        },
+        {
+          "after": "2017-09-06T08:00:00+00:00",
+          "missing_bars": 2,
+          "hours": 8.0
+        },
+        {
+          "after": "2018-07-03T20:00:00+00:00",
+          "missing_bars": 2,
+          "hours": 8.0
+        },
+        {
+          "after": "2018-11-13T20:00:00+00:00",
+          "missing_bars": 2,
+          "hours": 8.0
+        },
+        {
+          "after": "2019-03-11T20:00:00+00:00",
+          "missing_bars": 2,
+          "hours": 8.0
+        },
+        {
+          "after": "2019-08-14T20:00:00+00:00",
+          "missing_bars": 2,
+          "hours": 8.0
+        },
+        {
+          "after": "2020-02-19T04:00:00+00:00",
+          "missing_bars": 2,
+          "hours": 8.0
+        },
+        {
+          "after": "2018-01-03T20:00:00+00:00",
+          "missing_bars": 1,
+          "hours": 4.0
+        }
+      ],
+      "n_return_outliers_flagged": 15,
+      "return_outliers_top": [
+        {
+          "time": "2017-09-15T12:00:00+00:00",
+          "log_return": 0.2716237113205766,
+          "robust_z": 36.808840855184144,
+          "across_gap": false
+        },
+        {
+          "time": "2020-03-12T20:00:00+00:00",
+          "log_return": -0.2293658194570547,
+          "robust_z": 31.129393079868677,
+          "across_gap": false
+        },
+        {
+          "time": "2020-03-12T08:00:00+00:00",
+          "log_return": -0.19755002354494167,
+          "robust_z": 26.814913729068756,
+          "across_gap": false
+        },
+        {
+          "time": "2017-12-10T00:00:00+00:00",
+          "log_return": -0.1474290163292551,
+          "robust_z": 20.01809961601859,
+          "across_gap": false
+        },
+        {
+          "time": "2017-11-29T16:00:00+00:00",
+          "log_return": -0.14618777128609928,
+          "robust_z": 19.849776745115975,
+          "across_gap": false
+        },
+        {
+          "time": "2018-01-11T00:00:00+00:00",
+          "log_return": -0.14306044034769094,
+          "robust_z": 19.425685366287905,
+          "across_gap": false
+        },
+        {
+          "time": "2021-01-29T08:00:00+00:00",
+          "log_return": 0.13757711140874918,
+          "robust_z": 18.631037321300845,
+          "across_gap": false
+        },
+        {
+          "time": "2017-12-21T12:00:00+00:00",
+          "log_return": -0.13558596457312966,
+          "robust_z": 18.412085974448672,
+          "across_gap": false
+        },
+        {
+          "time": "2019-09-24T16:00:00+00:00",
+          "log_return": -0.12977379494867236,
+          "robust_z": 17.623908746466128,
+          "across_gap": false
+        },
+        {
+          "time": "2017-12-10T12:00:00+00:00",
+          "log_return": 0.12720266725791163,
+          "robust_z": 17.224178753674245,
+          "across_gap": false
+        }
+      ],
+      "max_intrabar_log_range": 0.3786754910930502,
+      "n_flat_bars_H_eq_L": 0,
+      "rest_crosscheck": {
+        "n_compared": 1000,
+        "max_rel_dev_ohlc": 0.0,
+        "n_rest_only": 0
+      },
+      "archives": {
+        "n": 141,
+        "problems": []
+      }
+    },
+    {
+      "symbol": "BTCUSDT",
+      "timeframe": "1d",
+      "n_raw_rows": 3393,
+      "n_microsecond_timestamps_converted": 699,
+      "n_duplicate_rows": 0,
+      "n_duplicate_conflicting": 0,
+      "n_misaligned_timestamps": 0,
+      "n_incomplete_or_after_cutoff": 0,
+      "n_ohlc_inconsistent": 0,
+      "n_nonpositive": 0,
+      "n_zero_trade_bars_removed": 0,
+      "first_open": "2017-08-17T00:00:00+00:00",
+      "last_open": "2026-11-30T00:00:00+00:00",
+      "n_bars": 3393,
+      "n_expected_grid": 3393,
+      "n_missing_bars": 0,
+      "pct_missing": 0.0,
+      "n_gaps": 0,
+      "largest_gaps": [],
+      "n_return_outliers_flagged": 1,
+      "return_outliers_top": [
+        {
+          "time": "2020-03-12T00:00:00+00:00",
+          "log_return": -0.5026069427414583,
+          "robust_z": 23.201715726524075,
+          "across_gap": false
+        }
+      ],
+      "max_intrabar_log_range": 0.5913291357709548,
+      "n_flat_bars_H_eq_L": 0,
+      "rest_crosscheck": {
+        "n_compared": 1000,
+        "max_rel_dev_ohlc": 0.0,
+        "n_rest_only": 0
+      },
+      "archives": {
+        "n": 141,
+        "problems": []
+      }
+    },
+    {
+      "symbol": "ETHUSDT",
+      "timeframe": "5m",
+      "n_raw_rows": 975433,
+      "n_microsecond_timestamps_converted": 201312,
+      "n_duplicate_rows": 0,
+      "n_duplicate_conflicting": 0,
+      "n_misaligned_timestamps": 257,
+      "n_incomplete_or_after_cutoff": 0,
+      "n_ohlc_inconsistent": 0,
+      "n_nonpositive": 0,
+      "n_zero_trade_bars_removed": 1813,
+      "first_open": "2017-08-17T04:00:00+00:00",
+      "last_open": "2026-11-30T23:55:00+00:00",
+      "n_bars": 973363,
+      "n_expected_grid": 977136,
+      "n_missing_bars": 3773,
+      "pct_missing": 0.3861284406674199,
+      "n_gaps": 1040,
+      "largest_gaps": [
+        {
+          "after": "2018-02-08T00:20:00+00:00",
+          "missing_bars": 646,
+          "hours": 53.833333333333336
+        },
+        {
+          "after": "2018-06-26T01:55:00+00:00",
+          "missing_bars": 120,
+          "hours": 10.0
+        },
+        {
+          "after": "2019-05-15T02:55:00+00:00",
+          "missing_bars": 120,
+          "hours": 10.0
+        },
+        {
+          "after": "2019-08-15T01:55:00+00:00",
+          "missing_bars": 96,
+          "hours": 8.0
+        },
+        {
+          "after": "2018-07-04T00:15:00+00:00",
+          "missing_bars": 92,
+          "hours": 7.666666666666667
+        },
+        {
+          "after": "2017-09-06T15:50:00+00:00",
+          "missing_bars": 85,
+          "hours": 7.083333333333333
+        },
+        {
+          "after": "2018-11-14T01:55:00+00:00",
+          "missing_bars": 84,
+          "hours": 7.0
+        },
+        {
+          "after": "2019-03-12T01:55:00+00:00",
+          "missing_bars": 72,
+          "hours": 6.0
+        },
+        {
+          "after": "2020-02-19T11:30:00+00:00",
+          "missing_bars": 71,
+          "hours": 5.916666666666667
+        },
+        {
+          "after": "2021-04-25T03:55:00+00:00",
+          "missing_bars": 57,
+          "hours": 4.75
+        }
+      ],
+      "n_return_outliers_flagged": 1249,
+      "return_outliers_top": [
+        {
+          "time": "2021-05-19T12:55:00+00:00",
+          "log_return": 0.16462669727251988,
+          "robust_z": 112.48374842680713,
+          "across_gap": false
+        },
+        {
+          "time": "2021-05-19T12:50:00+00:00",
+          "log_return": -0.15900883597698723,
+          "robust_z": 108.64525742180733,
+          "across_gap": false
+        },
+        {
+          "time": "2021-05-19T13:05:00+00:00",
+          "log_return": -0.14282238645789924,
+          "robust_z": 97.58561432750207,
+          "across_gap": false
+        },
+        {
+          "time": "2021-09-07T15:05:00+00:00",
+          "log_return": -0.139574311835597,
+          "robust_z": 95.36631688219319,
+          "across_gap": false
+        },
+        {
+          "time": "2018-02-10T06:15:00+00:00",
+          "log_return": 0.13521685519541382,
+          "robust_z": 92.38901693865056,
+          "across_gap": true
+        },
+        {
+          "time": "2021-05-19T13:15:00+00:00",
+          "log_return": 0.12677453448191045,
+          "robust_z": 86.62067015766553,
+          "across_gap": false
+        },
+        {
+          "time": "2020-03-13T02:35:00+00:00",
+          "log_return": 0.12277748770814334,
+          "robust_z": 83.88962585440566,
+          "across_gap": false
+        },
+        {
+          "time": "2017-09-05T02:00:00+00:00",
+          "log_return": 0.10948423284168829,
+          "robust_z": 74.80680295298701,
+          "across_gap": false
+        },
+        {
+          "time": "2021-05-19T13:10:00+00:00",
+          "log_return": 0.09999020283773596,
+          "robust_z": 68.31985946074583,
+          "across_gap": false
+        },
+        {
+          "time": "2019-09-24T19:40:00+00:00",
+          "log_return": -0.09450171867200474,
+          "robust_z": 64.56976738958771,
+          "across_gap": false
+        }
+      ],
+      "max_intrabar_log_range": 0.7424622349353901,
+      "n_flat_bars_H_eq_L": 1815,
+      "rest_crosscheck": {
+        "n_compared": 1000,
+        "max_rel_dev_ohlc": 0.0,
+        "n_rest_only": 0
+      },
+      "archives": {
+        "n": 141,
+        "problems": []
+      }
+    },
+    {
+      "symbol": "ETHUSDT",
+      "timeframe": "15m",
+      "n_raw_rows": 325150,
+      "n_microsecond_timestamps_converted": 67104,
+      "n_duplicate_rows": 0,
+      "n_duplicate_conflicting": 0,
+      "n_misaligned_timestamps": 96,
+      "n_incomplete_or_after_cutoff": 0,
+      "n_ohlc_inconsistent": 0,
+      "n_nonpositive": 0,
+      "n_zero_trade_bars_removed": 150,
+      "first_open": "2017-08-17T04:00:00+00:00",
+      "last_open": "2026-11-30T23:45:00+00:00",
+      "n_bars": 324904,
+      "n_expected_grid": 325712,
+      "n_missing_bars": 808,
+      "pct_missing": 0.24807191629414943,
+      "n_gaps": 135,
+      "largest_gaps": [
+        {
+          "after": "2018-02-08T00:00:00+00:00",
+          "missing_bars": 216,
+          "hours": 54.0
+        },
+        {
+          "after": "2018-06-26T01:45:00+00:00",
+          "missing_bars": 40,
+          "hours": 10.0
+        },
+        {
+          "after": "2019-05-15T02:45:00+00:00",
+          "missing_bars": 40,
+          "hours": 10.0
+        },
+        {
+          "after": "2019-08-15T01:45:00+00:00",
+          "missing_bars": 32,
+          "hours": 8.0
+        },
+        {
+          "after": "2018-07-04T00:00:00+00:00",
+          "missing_bars": 31,
+          "hours": 7.75
+        },
+        {
+          "after": "2017-09-06T15:30:00+00:00",
+          "missing_bars": 29,
+          "hours": 7.25
+        },
+        {
+          "after": "2018-11-14T01:45:00+00:00",
+          "missing_bars": 28,
+          "hours": 7.0
+        },
+        {
+          "after": "2019-03-12T01:45:00+00:00",
+          "missing_bars": 24,
+          "hours": 6.0
+        },
+        {
+          "after": "2020-02-19T11:15:00+00:00",
+          "missing_bars": 24,
+          "hours": 6.0
+        },
+        {
+          "after": "2021-04-25T03:45:00+00:00",
+          "missing_bars": 19,
+          "hours": 4.75
+        }
+      ],
+      "n_return_outliers_flagged": 341,
+      "return_outliers_top": [
+        {
+          "time": "2020-03-13T02:30:00+00:00",
+          "log_return": 0.21323739995817803,
+          "robust_z": 83.09973237385331,
+          "across_gap": false
+        },
+        {
+          "time": "2018-02-10T06:15:00+00:00",
+          "log_return": 0.15514356793002282,
+          "robust_z": 60.45861500817108,
+          "across_gap": true
+        },
+        {
+          "time": "2018-01-16T22:30:00+00:00",
+          "log_return": 0.13816805438568291,
+          "robust_z": 53.84268727398657,
+          "across_gap": false
+        },
+        {
+          "time": "2019-02-24T14:00:00+00:00",
+          "log_return": -0.12660905312448367,
+          "robust_z": 49.34984380191384,
+          "across_gap": false
+        },
+        {
+          "time": "2020-03-13T03:15:00+00:00",
+          "log_return": 0.12540065284084,
+          "robust_z": 48.866802111315884,
+          "across_gap": false
+        },
+        {
+          "time": "2020-03-12T10:30:00+00:00",
+          "log_return": -0.12393009214062634,
+          "robust_z": 48.305762736230285,
+          "across_gap": false
+        },
+        {
+          "time": "2019-06-26T20:30:00+00:00",
+          "log_return": -0.11522249531187434,
+          "robust_z": 44.91211981597556,
+          "across_gap": false
+        },
+        {
+          "time": "2017-08-22T03:45:00+00:00",
+          "log_return": -0.11170108597532113,
+          "robust_z": 43.53970833444565,
+          "across_gap": false
+        },
+        {
+          "time": "2019-09-24T19:30:00+00:00",
+          "log_return": -0.11143859679712698,
+          "robust_z": 43.43740748626205,
+          "across_gap": false
+        },
+        {
+          "time": "2019-09-24T18:45:00+00:00",
+          "log_return": -0.10938073077525168,
+          "robust_z": 42.63538798612739,
+          "across_gap": false
+        }
+      ],
+      "max_intrabar_log_range": 0.7621677889897326,
+      "n_flat_bars_H_eq_L": 175,
+      "rest_crosscheck": {
+        "n_compared": 1000,
+        "max_rel_dev_ohlc": 0.0,
+        "n_rest_only": 0
+      },
+      "archives": {
+        "n": 141,
+        "problems": []
+      }
+    },
+    {
+      "symbol": "ETHUSDT",
+      "timeframe": "1h",
+      "n_raw_rows": 81301,
+      "n_microsecond_timestamps_converted": 16776,
+      "n_duplicate_rows": 0,
+      "n_duplicate_conflicting": 0,
+      "n_misaligned_timestamps": 57,
+      "n_incomplete_or_after_cutoff": 0,
+      "n_ohlc_inconsistent": 0,
+      "n_nonpositive": 0,
+      "n_zero_trade_bars_removed": 2,
+      "first_open": "2017-08-17T04:00:00+00:00",
+      "last_open": "2026-11-30T23:00:00+00:00",
+      "n_bars": 81242,
+      "n_expected_grid": 81428,
+      "n_missing_bars": 186,
+      "pct_missing": 0.22842265559758315,
+      "n_gaps": 33,
+      "largest_gaps": [
+        {
+          "after": "2018-02-07T23:00:00+00:00",
+          "missing_bars": 76,
+          "hours": 76.0
+        },
+        {
+          "after": "2018-06-26T01:00:00+00:00",
+          "missing_bars": 10,
+          "hours": 10.0
+        },
+        {
+          "after": "2019-05-15T02:00:00+00:00",
+          "missing_bars": 10,
+          "hours": 10.0
+        },
+        {
+          "after": "2017-09-06T14:00:00+00:00",
+          "missing_bars": 8,
+          "hours": 8.0
+        },
+        {
+          "after": "2018-07-03T23:00:00+00:00",
+          "missing_bars": 8,
+          "hours": 8.0
+        },
+        {
+          "after": "2019-08-15T01:00:00+00:00",
+          "missing_bars": 8,
+          "hours": 8.0
+        },
+        {
+          "after": "2018-11-14T01:00:00+00:00",
+          "missing_bars": 7,
+          "hours": 7.0
+        },
+        {
+          "after": "2019-03-12T01:00:00+00:00",
+          "missing_bars": 6,
+          "hours": 6.0
+        },
+        {
+          "after": "2020-02-19T10:00:00+00:00",
+          "missing_bars": 6,
+          "hours": 6.0
+        },
+        {
+          "after": "2021-08-13T00:00:00+00:00",
+          "missing_bars": 5,
+          "hours": 5.0
+        }
+      ],
+      "n_return_outliers_flagged": 80,
+      "return_outliers_top": [
+        {
+          "time": "2020-03-12T10:00:00+00:00",
+          "log_return": -0.2341131845956701,
+          "robust_z": 46.81191266590815,
+          "across_gap": false
+        },
+        {
+          "time": "2017-09-04T07:00:00+00:00",
+          "log_return": -0.19223552467190075,
+          "robust_z": 38.44047287901246,
+          "across_gap": false
+        },
+        {
+          "time": "2017-09-15T14:00:00+00:00",
+          "log_return": 0.16618577488455077,
+          "robust_z": 33.208762848093706,
+          "across_gap": false
+        },
+        {
+          "time": "2020-03-12T23:00:00+00:00",
+          "log_return": -0.165769067781123,
+          "robust_z": 33.14976774799677,
+          "across_gap": false
+        },
+        {
+          "time": "2018-01-17T16:00:00+00:00",
+          "log_return": 0.14235127907701628,
+          "robust_z": 28.444192743961835,
+          "across_gap": false
+        },
+        {
+          "time": "2019-02-24T14:00:00+00:00",
+          "log_return": -0.14073428354156547,
+          "robust_z": 28.145257247150305,
+          "across_gap": false
+        },
+        {
+          "time": "2021-05-19T12:00:00+00:00",
+          "log_return": -0.140174731340184,
+          "robust_z": 28.03340148515174,
+          "across_gap": false
+        },
+        {
+          "time": "2020-03-13T02:00:00+00:00",
+          "log_return": 0.1398249393198281,
+          "robust_z": 27.939171661192653,
+          "across_gap": false
+        },
+        {
+          "time": "2018-12-07T19:00:00+00:00",
+          "log_return": 0.13980332967754006,
+          "robust_z": 27.93485184438436,
+          "across_gap": false
+        },
+        {
+          "time": "2019-09-24T18:00:00+00:00",
+          "log_return": -0.1359177041887243,
+          "robust_z": 27.18241204270208,
+          "across_gap": false
+        }
+      ],
+      "max_intrabar_log_range": 0.7621677889897326,
+      "n_flat_bars_H_eq_L": 2,
+      "rest_crosscheck": {
+        "n_compared": 1000,
+        "max_rel_dev_ohlc": 0.0,
+        "n_rest_only": 0
+      },
+      "archives": {
+        "n": 141,
+        "problems": []
+      }
+    },
+    {
+      "symbol": "ETHUSDT",
+      "timeframe": "4h",
+      "n_raw_rows": 20340,
+      "n_microsecond_timestamps_converted": 4194,
+      "n_duplicate_rows": 0,
+      "n_duplicate_conflicting": 0,
+      "n_misaligned_timestamps": 19,
+      "n_incomplete_or_after_cutoff": 0,
+      "n_ohlc_inconsistent": 0,
+      "n_nonpositive": 0,
+      "n_zero_trade_bars_removed": 0,
+      "first_open": "2017-08-17T04:00:00+00:00",
+      "last_open": "2026-11-30T20:00:00+00:00",
+      "n_bars": 20321,
+      "n_expected_grid": 20357,
+      "n_missing_bars": 36,
+      "pct_missing": 0.17684334626909662,
+      "n_gaps": 20,
+      "largest_gaps": [
+        {
+          "after": "2018-02-08T00:00:00+00:00",
+          "missing_bars": 7,
+          "hours": 28.0
+        },
+        {
+          "after": "2018-06-25T20:00:00+00:00",
+          "missing_bars": 3,
+          "hours": 12.0
+        },
+        {
+          "after": "2019-05-14T20:00:00+00:00",
+          "missing_bars": 3,
+          "hours": 12.0
+        },
+        {
+          "after": "2017-09-06T08:00:00+00:00",
+          "missing_bars": 2,
+          "hours": 8.0
+        },
+        {
+          "after": "2018-07-03T20:00:00+00:00",
+          "missing_bars": 2,
+          "hours": 8.0
+        },
+        {
+          "after": "2018-11-13T20:00:00+00:00",
+          "missing_bars": 2,
+          "hours": 8.0
+        },
+        {
+          "after": "2019-03-11T20:00:00+00:00",
+          "missing_bars": 2,
+          "hours": 8.0
+        },
+        {
+          "after": "2019-08-14T20:00:00+00:00",
+          "missing_bars": 2,
+          "hours": 8.0
+        },
+        {
+          "after": "2020-02-19T04:00:00+00:00",
+          "missing_bars": 2,
+          "hours": 8.0
+        },
+        {
+          "after": "2018-01-03T20:00:00+00:00",
+          "missing_bars": 1,
+          "hours": 4.0
+        }
+      ],
+      "n_return_outliers_flagged": 8,
+      "return_outliers_top": [
+        {
+          "time": "2017-09-15T12:00:00+00:00",
+          "log_return": 0.2747017644414935,
+          "robust_z": 26.879355430505136,
+          "across_gap": false
+        },
+        {
+          "time": "2020-03-12T20:00:00+00:00",
+          "log_return": -0.2494680866577701,
+          "robust_z": 24.44869323474371,
+          "across_gap": false
+        },
+        {
+          "time": "2020-03-12T08:00:00+00:00",
+          "log_return": -0.22824072239941096,
+          "robust_z": 22.37005558818115,
+          "across_gap": false
+        },
+        {
+          "time": "2017-09-04T04:00:00+00:00",
+          "log_return": -0.18113301516424052,
+          "robust_z": 17.757148751963225,
+          "across_gap": false
+        },
+        {
+          "time": "2018-02-06T12:00:00+00:00",
+          "log_return": 0.15784843974587925,
+          "robust_z": 15.436779852962461,
+          "across_gap": false
+        },
+        {
+          "time": "2019-09-24T16:00:00+00:00",
+          "log_return": -0.15558774776392426,
+          "robust_z": 15.255691017336813,
+          "across_gap": false
+        },
+        {
+          "time": "2017-12-22T00:00:00+00:00",
+          "log_return": -0.15526538002335322,
+          "robust_z": 15.224123946011678,
+          "across_gap": false
+        },
+        {
+          "time": "2019-02-24T12:00:00+00:00",
+          "log_return": -0.1538342806513393,
+          "robust_z": 15.083987045620535,
+          "across_gap": false
+        }
+      ],
+      "max_intrabar_log_range": 0.7660756209203626,
+      "n_flat_bars_H_eq_L": 0,
+      "rest_crosscheck": {
+        "n_compared": 1000,
+        "max_rel_dev_ohlc": 0.0,
+        "n_rest_only": 0
+      },
+      "archives": {
+        "n": 141,
+        "problems": []
+      }
+    },
+    {
+      "symbol": "ETHUSDT",
+      "timeframe": "1d",
+      "n_raw_rows": 3393,
+      "n_microsecond_timestamps_converted": 699,
+      "n_duplicate_rows": 0,
+      "n_duplicate_conflicting": 0,
+      "n_misaligned_timestamps": 0,
+      "n_incomplete_or_after_cutoff": 0,
+      "n_ohlc_inconsistent": 0,
+      "n_nonpositive": 0,
+      "n_zero_trade_bars_removed": 0,
+      "first_open": "2017-08-17T00:00:00+00:00",
+      "last_open": "2026-11-30T00:00:00+00:00",
+      "n_bars": 3393,
+      "n_expected_grid": 3393,
+      "n_missing_bars": 0,
+      "pct_missing": 0.0,
+      "n_gaps": 0,
+      "largest_gaps": [],
+      "n_return_outliers_flagged": 1,
+      "return_outliers_top": [
+        {
+          "time": "2020-03-12T00:00:00+00:00",
+          "log_return": -0.5905343858695513,
+          "robust_z": 19.782747450900665,
+          "across_gap": false
+        }
+      ],
+      "max_intrabar_log_range": 0.8290637369586532,
+      "n_flat_bars_H_eq_L": 0,
+      "rest_crosscheck": {
+        "n_compared": 1000,
+        "max_rel_dev_ohlc": 0.0,
+        "n_rest_only": 0
+      },
+      "archives": {
+        "n": 141,
+        "problems": []
+      }
+    },
+    {
+      "symbol": "SOLUSDT",
+      "timeframe": "5m",
+      "n_raw_rows": 662909,
+      "n_microsecond_timestamps_converted": 201312,
+      "n_duplicate_rows": 0,
+      "n_duplicate_conflicting": 0,
+      "n_misaligned_timestamps": 6,
+      "n_incomplete_or_after_cutoff": 0,
+      "n_ohlc_inconsistent": 0,
+      "n_nonpositive": 0,
+      "n_zero_trade_bars_removed": 188,
+      "first_open": "2020-08-11T06:00:00+00:00",
+      "last_open": "2026-11-30T23:55:00+00:00",
+      "n_bars": 662715,
+      "n_expected_grid": 663192,
+      "n_missing_bars": 477,
+      "pct_missing": 0.0719248724351319,
+      "n_gaps": 151,
+      "largest_gaps": [
+        {
+          "after": "2021-04-25T03:55:00+00:00",
+          "missing_bars": 57,
+          "hours": 4.75
+        },
+        {
+          "after": "2020-12-21T13:15:00+00:00",
+          "missing_bars": 56,
+          "hours": 4.666666666666667
+        },
+        {
+          "after": "2021-08-13T01:50:00+00:00",
+          "missing_bars": 55,
+          "hours": 4.583333333333333
+        },
+        {
+          "after": "2021-02-11T02:15:00+00:00",
+          "missing_bars": 32,
+          "hours": 2.6666666666666665
+        },
+        {
+          "after": "2021-04-20T01:55:00+00:00",
+          "missing_bars": 30,
+          "hours": 2.5
+        },
+        {
+          "after": "2023-03-24T11:25:00+00:00",
+          "missing_bars": 30,
+          "hours": 2.5
+        },
+        {
+          "after": "2021-09-29T06:55:00+00:00",
+          "missing_bars": 24,
+          "hours": 2.0
+        },
+        {
+          "after": "2021-03-06T01:55:00+00:00",
+          "missing_bars": 18,
+          "hours": 1.5
+        },
+        {
+          "after": "2020-11-30T05:55:00+00:00",
+          "missing_bars": 12,
+          "hours": 1.0
+        },
+        {
+          "after": "2020-12-25T01:55:00+00:00",
+          "missing_bars": 12,
+          "hours": 1.0
+        }
+      ],
+      "n_return_outliers_flagged": 569,
+      "return_outliers_top": [
+        {
+          "time": "2021-09-07T15:05:00+00:00",
+          "log_return": -0.18222075542297134,
+          "robust_z": 85.54271142369413,
+          "across_gap": false
+        },
+        {
+          "time": "2023-01-02T07:10:00+00:00",
+          "log_return": 0.18032355413128176,
+          "robust_z": 84.65207883779057,
+          "across_gap": false
+        },
+        {
+          "time": "2023-06-10T04:20:00+00:00",
+          "log_return": -0.1649212893326064,
+          "robust_z": 77.42155512557072,
+          "across_gap": false
+        },
+        {
+          "time": "2022-12-29T22:35:00+00:00",
+          "log_return": 0.1523153577136842,
+          "robust_z": 71.50375740707689,
+          "across_gap": false
+        },
+        {
+          "time": "2024-01-03T12:05:00+00:00",
+          "log_return": -0.14372421218854114,
+          "robust_z": 67.47068290494128,
+          "across_gap": false
+        },
+        {
+          "time": "2022-11-09T18:45:00+00:00",
+          "log_return": 0.13392501593210415,
+          "robust_z": 62.870494437920684,
+          "across_gap": false
+        },
+        {
+          "time": "2021-01-08T10:05:00+00:00",
+          "log_return": 0.1337594355158176,
+          "robust_z": 62.79276345862066,
+          "across_gap": false
+        },
+        {
+          "time": "2020-09-05T11:20:00+00:00",
+          "log_return": -0.12191595409589184,
+          "robust_z": 57.23289454574668,
+          "across_gap": false
+        },
+        {
+          "time": "2021-05-19T12:55:00+00:00",
+          "log_return": 0.1204069315288967,
+          "robust_z": 56.52449071062552,
+          "across_gap": false
+        },
+        {
+          "time": "2023-07-14T00:45:00+00:00",
+          "log_return": 0.11609749187513607,
+          "robust_z": 54.50144371005866,
+          "across_gap": false
+        }
+      ],
+      "max_intrabar_log_range": 0.327319969979396,
+      "n_flat_bars_H_eq_L": 327,
+      "rest_crosscheck": {
+        "n_compared": 1000,
+        "max_rel_dev_ohlc": 0.0,
+        "n_rest_only": 0
+      },
+      "archives": {
+        "n": 105,
+        "problems": []
+      }
+    },
+    {
+      "symbol": "SOLUSDT",
+      "timeframe": "15m",
+      "n_raw_rows": 220971,
+      "n_microsecond_timestamps_converted": 67104,
+      "n_duplicate_rows": 0,
+      "n_duplicate_conflicting": 0,
+      "n_misaligned_timestamps": 6,
+      "n_incomplete_or_after_cutoff": 0,
+      "n_ohlc_inconsistent": 0,
+      "n_nonpositive": 0,
+      "n_zero_trade_bars_removed": 10,
+      "first_open": "2020-08-11T06:00:00+00:00",
+      "last_open": "2026-11-30T23:45:00+00:00",
+      "n_bars": 220955,
+      "n_expected_grid": 221064,
+      "n_missing_bars": 109,
+      "pct_missing": 0.04930698802156842,
+      "n_gaps": 11,
+      "largest_gaps": [
+        {
+          "after": "2021-04-25T03:45:00+00:00",
+          "missing_bars": 19,
+          "hours": 4.75
+        },
+        {
+          "after": "2021-08-13T01:30:00+00:00",
+          "missing_bars": 19,
+          "hours": 4.75
+        },
+        {
+          "after": "2020-12-21T13:15:00+00:00",
+          "missing_bars": 18,
+          "hours": 4.5
+        },
+        {
+          "after": "2021-02-11T02:15:00+00:00",
+          "missing_bars": 10,
+          "hours": 2.5
+        },
+        {
+          "after": "2021-04-20T01:45:00+00:00",
+          "missing_bars": 10,
+          "hours": 2.5
+        },
+        {
+          "after": "2023-03-24T11:15:00+00:00",
+          "missing_bars": 10,
+          "hours": 2.5
+        },
+        {
+          "after": "2021-09-29T06:45:00+00:00",
+          "missing_bars": 8,
+          "hours": 2.0
+        },
+        {
+          "after": "2021-03-06T01:45:00+00:00",
+          "missing_bars": 6,
+          "hours": 1.5
+        },
+        {
+          "after": "2020-11-30T05:45:00+00:00",
+          "missing_bars": 4,
+          "hours": 1.0
+        },
+        {
+          "after": "2020-12-25T01:45:00+00:00",
+          "missing_bars": 4,
+          "hours": 1.0
+        }
+      ],
+      "n_return_outliers_flagged": 138,
+      "return_outliers_top": [
+        {
+          "time": "2020-09-09T14:30:00+00:00",
+          "log_return": 0.18731379287270422,
+          "robust_z": 50.295242707588606,
+          "across_gap": false
+        },
+        {
+          "time": "2023-01-02T07:00:00+00:00",
+          "log_return": 0.18332205712753824,
+          "robust_z": 49.22342992194864,
+          "across_gap": false
+        },
+        {
+          "time": "2023-06-10T04:15:00+00:00",
+          "log_return": -0.16384611731028498,
+          "robust_z": 43.99398522893115,
+          "across_gap": false
+        },
+        {
+          "time": "2021-05-19T12:30:00+00:00",
+          "log_return": -0.15683614636227672,
+          "robust_z": 42.11175229351234,
+          "across_gap": false
+        },
+        {
+          "time": "2021-05-19T13:30:00+00:00",
+          "log_return": 0.15575321933907738,
+          "robust_z": 41.820977777492416,
+          "across_gap": false
+        },
+        {
+          "time": "2020-09-05T11:15:00+00:00",
+          "log_return": -0.13346889327553713,
+          "robust_z": 35.83745904802824,
+          "across_gap": false
+        },
+        {
+          "time": "2020-08-18T14:30:00+00:00",
+          "log_return": 0.12875903006367695,
+          "robust_z": 34.57282332779042,
+          "across_gap": false
+        },
+        {
+          "time": "2022-05-11T12:30:00+00:00",
+          "log_return": -0.1285004267059464,
+          "robust_z": 34.50338627009924,
+          "across_gap": false
+        },
+        {
+          "time": "2022-11-08T19:15:00+00:00",
+          "log_return": -0.12374570827303222,
+          "robust_z": 33.22670656636711,
+          "across_gap": false
+        },
+        {
+          "time": "2021-09-07T14:45:00+00:00",
+          "log_return": -0.12338019419685686,
+          "robust_z": 33.12856313073249,
+          "across_gap": false
+        }
+      ],
+      "max_intrabar_log_range": 0.4498731180128131,
+      "n_flat_bars_H_eq_L": 1,
+      "rest_crosscheck": {
+        "n_compared": 1000,
+        "max_rel_dev_ohlc": 0.0,
+        "n_rest_only": 0
+      },
+      "archives": {
+        "n": 105,
+        "problems": []
+      }
+    },
+    {
+      "symbol": "SOLUSDT",
+      "timeframe": "1h",
+      "n_raw_rows": 55247,
+      "n_microsecond_timestamps_converted": 16776,
+      "n_duplicate_rows": 0,
+      "n_duplicate_conflicting": 0,
+      "n_misaligned_timestamps": 6,
+      "n_incomplete_or_after_cutoff": 0,
+      "n_ohlc_inconsistent": 0,
+      "n_nonpositive": 0,
+      "n_zero_trade_bars_removed": 0,
+      "first_open": "2020-08-11T06:00:00+00:00",
+      "last_open": "2026-11-30T23:00:00+00:00",
+      "n_bars": 55241,
+      "n_expected_grid": 55266,
+      "n_missing_bars": 25,
+      "pct_missing": 0.04523576882712699,
+      "n_gaps": 11,
+      "largest_gaps": [
+        {
+          "after": "2021-08-13T00:00:00+00:00",
+          "missing_bars": 5,
+          "hours": 5.0
+        },
+        {
+          "after": "2020-12-21T13:00:00+00:00",
+          "missing_bars": 4,
+          "hours": 4.0
+        },
+        {
+          "after": "2021-04-25T03:00:00+00:00",
+          "missing_bars": 4,
+          "hours": 4.0
+        },
+        {
+          "after": "2021-02-11T02:00:00+00:00",
+          "missing_bars": 2,
+          "hours": 2.0
+        },
+        {
+          "after": "2021-04-20T01:00:00+00:00",
+          "missing_bars": 2,
+          "hours": 2.0
+        },
+        {
+          "after": "2021-09-29T06:00:00+00:00",
+          "missing_bars": 2,
+          "hours": 2.0
+        },
+        {
+          "after": "2023-03-24T11:00:00+00:00",
+          "missing_bars": 2,
+          "hours": 2.0
+        },
+        {
+          "after": "2020-11-30T05:00:00+00:00",
+          "missing_bars": 1,
+          "hours": 1.0
+        },
+        {
+          "after": "2020-12-25T01:00:00+00:00",
+          "missing_bars": 1,
+          "hours": 1.0
+        },
+        {
+          "after": "2021-03-06T01:00:00+00:00",
+          "missing_bars": 1,
+          "hours": 1.0
+        }
+      ],
+      "n_return_outliers_flagged": 31,
+      "return_outliers_top": [
+        {
+          "time": "2020-09-09T14:00:00+00:00",
+          "log_return": 0.2673512406875648,
+          "robust_z": 36.25905383288305,
+          "across_gap": false
+        },
+        {
+          "time": "2021-05-19T12:00:00+00:00",
+          "log_return": -0.214233873496525,
+          "robust_z": 29.055101939906063,
+          "across_gap": false
+        },
+        {
+          "time": "2022-05-11T12:00:00+00:00",
+          "log_return": -0.21386114340692197,
+          "robust_z": 29.004551060286826,
+          "across_gap": false
+        },
+        {
+          "time": "2021-01-07T00:00:00+00:00",
+          "log_return": 0.170976929956681,
+          "robust_z": 23.188453105872288,
+          "across_gap": false
+        },
+        {
+          "time": "2021-09-07T14:00:00+00:00",
+          "log_return": -0.16750875872022508,
+          "robust_z": 22.7180883256644,
+          "across_gap": false
+        },
+        {
+          "time": "2021-06-22T14:00:00+00:00",
+          "log_return": 0.15403505441266363,
+          "robust_z": 20.89074027012593,
+          "across_gap": false
+        },
+        {
+          "time": "2022-11-14T06:00:00+00:00",
+          "log_return": 0.15323597589885773,
+          "robust_z": 20.78236661614821,
+          "across_gap": false
+        },
+        {
+          "time": "2021-05-19T13:00:00+00:00",
+          "log_return": 0.1477785308718773,
+          "robust_z": 20.042209987309022,
+          "across_gap": false
+        },
+        {
+          "time": "2021-01-08T12:00:00+00:00",
+          "log_return": 0.14447261931157462,
+          "robust_z": 19.593851397599504,
+          "across_gap": false
+        },
+        {
+          "time": "2021-01-07T12:00:00+00:00",
+          "log_return": 0.1421050522145083,
+          "robust_z": 19.272754167585855,
+          "across_gap": false
+        }
+      ],
+      "max_intrabar_log_range": 0.5183893989902996,
+      "n_flat_bars_H_eq_L": 0,
+      "rest_crosscheck": {
+        "n_compared": 1000,
+        "max_rel_dev_ohlc": 0.0,
+        "n_rest_only": 0
+      },
+      "archives": {
+        "n": 105,
+        "problems": []
+      }
+    },
+    {
+      "symbol": "SOLUSDT",
+      "timeframe": "4h",
+      "n_raw_rows": 13817,
+      "n_microsecond_timestamps_converted": 4194,
+      "n_duplicate_rows": 0,
+      "n_duplicate_conflicting": 0,
+      "n_misaligned_timestamps": 6,
+      "n_incomplete_or_after_cutoff": 0,
+      "n_ohlc_inconsistent": 0,
+      "n_nonpositive": 0,
+      "n_zero_trade_bars_removed": 0,
+      "first_open": "2020-08-11T04:00:00+00:00",
+      "last_open": "2026-11-30T20:00:00+00:00",
+      "n_bars": 13811,
+      "n_expected_grid": 13817,
+      "n_missing_bars": 6,
+      "pct_missing": 0.04342476659187957,
+      "n_gaps": 6,
+      "largest_gaps": [
+        {
+          "after": "2020-12-21T08:00:00+00:00",
+          "missing_bars": 1,
+          "hours": 4.0
+        },
+        {
+          "after": "2021-02-10T20:00:00+00:00",
+          "missing_bars": 1,
+          "hours": 4.0
+        },
+        {
+          "after": "2021-04-19T20:00:00+00:00",
+          "missing_bars": 1,
+          "hours": 4.0
+        },
+        {
+          "after": "2021-04-25T00:00:00+00:00",
+          "missing_bars": 1,
+          "hours": 4.0
+        },
+        {
+          "after": "2021-08-12T20:00:00+00:00",
+          "missing_bars": 1,
+          "hours": 4.0
+        },
+        {
+          "after": "2021-09-29T00:00:00+00:00",
+          "missing_bars": 1,
+          "hours": 4.0
+        }
+      ],
+      "n_return_outliers_flagged": 4,
+      "return_outliers_top": [
+        {
+          "time": "2020-09-05T08:00:00+00:00",
+          "log_return": -0.31182933804916013,
+          "robust_z": 20.34722312888622,
+          "across_gap": false
+        },
+        {
+          "time": "2021-01-08T08:00:00+00:00",
+          "log_return": 0.26858618850578075,
+          "robust_z": 17.52555786140513,
+          "across_gap": false
+        },
+        {
+          "time": "2021-02-22T16:00:00+00:00",
+          "log_return": 0.2599520111262983,
+          "robust_z": 16.962167852069268,
+          "across_gap": false
+        },
+        {
+          "time": "2020-09-09T12:00:00+00:00",
+          "log_return": 0.24776571637306066,
+          "robust_z": 16.166998096683997,
+          "across_gap": false
+        }
+      ],
+      "max_intrabar_log_range": 0.5793655625057107,
+      "n_flat_bars_H_eq_L": 0,
+      "rest_crosscheck": {
+        "n_compared": 1000,
+        "max_rel_dev_ohlc": 0.0,
+        "n_rest_only": 0
+      },
+      "archives": {
+        "n": 105,
+        "problems": []
+      }
+    },
+    {
+      "symbol": "SOLUSDT",
+      "timeframe": "1d",
+      "n_raw_rows": 2303,
+      "n_microsecond_timestamps_converted": 699,
+      "n_duplicate_rows": 0,
+      "n_duplicate_conflicting": 0,
+      "n_misaligned_timestamps": 0,
+      "n_incomplete_or_after_cutoff": 0,
+      "n_ohlc_inconsistent": 0,
+      "n_nonpositive": 0,
+      "n_zero_trade_bars_removed": 0,
+      "first_open": "2020-08-11T00:00:00+00:00",
+      "last_open": "2026-11-30T00:00:00+00:00",
+      "n_bars": 2303,
+      "n_expected_grid": 2303,
+      "n_missing_bars": 0,
+      "pct_missing": 0.0,
+      "n_gaps": 0,
+      "largest_gaps": [],
+      "n_return_outliers_flagged": 0,
+      "return_outliers_top": [],
+      "max_intrabar_log_range": 0.7779564491530836,
+      "n_flat_bars_H_eq_L": 0,
+      "rest_crosscheck": {
+        "n_compared": 1000,
+        "max_rel_dev_ohlc": 0.0,
+        "n_rest_only": 0
+      },
+      "archives": {
+        "n": 105,
+        "problems": []
+      }
+    }
+  ],
+  "cross_timeframe": [
+    {
+      "symbol": "BTCUSDT",
+      "pair": "5m->15m",
+      "n_compared": 324392,
+      "open_exact_share": 1.0,
+      "open_max_rel_dev": 0.0,
+      "high_exact_share": 0.9999969173099214,
+      "high_max_rel_dev": 0.00017884288652414426,
+      "low_exact_share": 0.9999969173099214,
+      "low_max_rel_dev": 0.00043243417465510525,
+      "close_exact_share": 1.0,
+      "close_max_rel_dev": 0.0
+    },
+    {
+      "symbol": "BTCUSDT",
+      "pair": "5m->1h",
+      "n_compared": 80822,
+      "open_exact_share": 1.0,
+      "open_max_rel_dev": 0.0,
+      "high_exact_share": 1.0,
+      "high_max_rel_dev": 0.0,
+      "low_exact_share": 1.0,
+      "low_max_rel_dev": 0.0,
+      "close_exact_share": 1.0,
+      "close_max_rel_dev": 0.0
+    },
+    {
+      "symbol": "BTCUSDT",
+      "pair": "5m->4h",
+      "n_compared": 20075,
+      "open_exact_share": 1.0,
+      "open_max_rel_dev": 0.0,
+      "high_exact_share": 1.0,
+      "high_max_rel_dev": 0.0,
+      "low_exact_share": 1.0,
+      "low_max_rel_dev": 0.0,
+      "close_exact_share": 1.0,
+      "close_max_rel_dev": 0.0
+    },
+    {
+      "symbol": "BTCUSDT",
+      "pair": "5m->1d",
+      "n_compared": 3292,
+      "open_exact_share": 1.0,
+      "open_max_rel_dev": 0.0,
+      "high_exact_share": 1.0,
+      "high_max_rel_dev": 0.0,
+      "low_exact_share": 1.0,
+      "low_max_rel_dev": 0.0,
+      "close_exact_share": 1.0,
+      "close_max_rel_dev": 0.0
+    },
+    {
+      "symbol": "ETHUSDT",
+      "pair": "5m->15m",
+      "n_compared": 323849,
+      "open_exact_share": 1.0,
+      "open_max_rel_dev": 0.0,
+      "high_exact_share": 1.0,
+      "high_max_rel_dev": 0.0,
+      "low_exact_share": 0.9999969121411522,
+      "low_max_rel_dev": 0.0004449596608938622,
+      "close_exact_share": 1.0,
+      "close_max_rel_dev": 0.0
+    },
+    {
+      "symbol": "ETHUSDT",
+      "pair": "5m->1h",
+      "n_compared": 80604,
+      "open_exact_share": 1.0,
+      "open_max_rel_dev": 0.0,
+      "high_exact_share": 1.0,
+      "high_max_rel_dev": 0.0,
+      "low_exact_share": 1.0,
+      "low_max_rel_dev": 0.0,
+      "close_exact_share": 1.0,
+      "close_max_rel_dev": 0.0
+    },
+    {
+      "symbol": "ETHUSDT",
+      "pair": "5m->4h",
+      "n_compared": 20016,
+      "open_exact_share": 1.0,
+      "open_max_rel_dev": 0.0,
+      "high_exact_share": 1.0,
+      "high_max_rel_dev": 0.0,
+      "low_exact_share": 1.0,
+      "low_max_rel_dev": 0.0,
+      "close_exact_share": 1.0,
+      "close_max_rel_dev": 0.0
+    },
+    {
+      "symbol": "ETHUSDT",
+      "pair": "5m->1d",
+      "n_compared": 3287,
+      "open_exact_share": 1.0,
+      "open_max_rel_dev": 0.0,
+      "high_exact_share": 1.0,
+      "high_max_rel_dev": 0.0,
+      "low_exact_share": 1.0,
+      "low_max_rel_dev": 0.0,
+      "close_exact_share": 1.0,
+      "close_max_rel_dev": 0.0
+    },
+    {
+      "symbol": "SOLUSDT",
+      "pair": "5m->15m",
+      "n_compared": 220811,
+      "open_exact_share": 1.0,
+      "open_max_rel_dev": 0.0,
+      "high_exact_share": 0.9999909424802207,
+      "high_max_rel_dev": 0.00046535677352643745,
+      "low_exact_share": 0.9999954712401103,
+      "low_max_rel_dev": 0.0002091393914043227,
+      "close_exact_share": 1.0,
+      "close_max_rel_dev": 0.0
+    },
+    {
+      "symbol": "SOLUSDT",
+      "pair": "5m->1h",
+      "n_compared": 55115,
+      "open_exact_share": 1.0,
+      "open_max_rel_dev": 0.0,
+      "high_exact_share": 1.0,
+      "high_max_rel_dev": 0.0,
+      "low_exact_share": 1.0,
+      "low_max_rel_dev": 0.0,
+      "close_exact_share": 1.0,
+      "close_max_rel_dev": 0.0
+    },
+    {
+      "symbol": "SOLUSDT",
+      "pair": "5m->4h",
+      "n_compared": 13713,
+      "open_exact_share": 1.0,
+      "open_max_rel_dev": 0.0,
+      "high_exact_share": 1.0,
+      "high_max_rel_dev": 0.0,
+      "low_exact_share": 1.0,
+      "low_max_rel_dev": 0.0,
+      "close_exact_share": 1.0,
+      "close_max_rel_dev": 0.0
+    },
+    {
+      "symbol": "SOLUSDT",
+      "pair": "5m->1d",
+      "n_compared": 2247,
+      "open_exact_share": 1.0,
+      "open_max_rel_dev": 0.0,
+      "high_exact_share": 1.0,
+      "high_max_rel_dev": 0.0,
+      "low_exact_share": 1.0,
+      "low_max_rel_dev": 0.0,
+      "close_exact_share": 1.0,
+      "close_max_rel_dev": 0.0
+    }
+  ]
+}

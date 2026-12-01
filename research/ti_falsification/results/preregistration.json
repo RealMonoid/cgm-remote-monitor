@@ -1,0 +1,1339 @@
+{
+  "config_sha256": "42e52b7dadeb16d7ce81a963a208fb19f65137d5eaafd1d03e9093272a50253d",
+  "code_commit_at_registration": "bbdd5901b7dc33fa6aee7ca73afa9a38169454dc",
+  "config": {
+    "project": {
+      "name": "ti-falsification",
+      "seed": 20261201,
+      "cutoff_utc": "2026-12-01T00:00:00Z"
+    },
+    "paths": {
+      "raw": "data/raw",
+      "clean": "data/clean",
+      "checkpoints": "checkpoints",
+      "results": "results",
+      "figures": "report/figures",
+      "report": "report"
+    },
+    "data": {
+      "assets": [
+        "BTCUSDT",
+        "ETHUSDT",
+        "SOLUSDT"
+      ],
+      "timeframes": [
+        "5m",
+        "15m",
+        "1h",
+        "4h",
+        "1d"
+      ],
+      "bulk_url": "https://data.binance.vision/data/spot",
+      "s3_list_url": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision",
+      "rest_url": "https://data-api.binance.vision/api/v3/klines",
+      "rest_crosscheck_bars": 1000,
+      "outlier_robust_z": 15.0,
+      "max_download_workers": 8
+    },
+    "splits": {
+      "dev_end": "2023-01-01",
+      "valid_end": "2025-01-01",
+      "walk_forward_test_years": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "min_train_bars": 1500
+    },
+    "indicators": {
+      "ema": [
+        20,
+        50,
+        200
+      ],
+      "rsi": 14,
+      "macd": [
+        12,
+        26,
+        9
+      ],
+      "bb_n": 20,
+      "bb_k": 2.0,
+      "adx": 14,
+      "vol_span": 100,
+      "warmup": 600
+    },
+    "events": {
+      "rsi_low": 30.0,
+      "rsi_high": 70.0,
+      "adx_trend": 25.0,
+      "adx_notrend": 20.0,
+      "bb_squeeze_lookback": 120,
+      "bb_expansion_lookback": 120,
+      "macd_extreme_z": 2.0,
+      "macd_extreme_window": 100,
+      "support_touch_horizon": 5,
+      "signal_followthrough": 10
+    },
+    "nulls": {
+      "models": [
+        "M0",
+        "M1",
+        "M2_L10",
+        "M2_L100",
+        "M2_L500",
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "simple": [
+        "M0",
+        "M1"
+      ],
+      "advanced": [
+        "M2_L100",
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "n_sim": 1000,
+      "n_sim_final_small": 10000,
+      "n_sim_final_small_timeframes": [
+        "4h",
+        "1d"
+      ],
+      "n_boot": 200,
+      "boot_block_frac": 0.02,
+      "iaaft_max_iter": 30,
+      "garch_dist": "t",
+      "ohlc_zbins": 40,
+      "ohlc_vol_span": 20
+    },
+    "stats": {
+      "alpha": 0.05,
+      "hist_bins": 100,
+      "power_z": 2.8,
+      "robust_min_assets": 2
+    },
+    "predictive": {
+      "horizons": [
+        1,
+        3,
+        5,
+        10,
+        20
+      ],
+      "mi_bins": 5,
+      "mi_shifts": 200,
+      "cmi_perms": 100,
+      "ridge_alpha": 1.0,
+      "logit_C": 1.0,
+      "nw_lag_mult": 1
+    },
+    "economic": {
+      "execution_delay_bars": 1,
+      "cost_scenarios": {
+        "low": {
+          "fee": 7.5,
+          "half_spread": 1.0,
+          "slippage": 1.0
+        },
+        "base": {
+          "fee": 10.0,
+          "half_spread": 2.0,
+          "slippage": 3.0
+        },
+        "high": {
+          "fee": 10.0,
+          "half_spread": 5.0,
+          "slippage": 10.0
+        }
+      },
+      "sol_spread_mult": 2.0,
+      "n_sim_null": 500,
+      "allow_short": false
+    },
+    "nulladj": {
+      "null_model": "M3",
+      "window": 100,
+      "sim_bars": 400000,
+      "vol_state_bins": 5,
+      "z_flag": 1.96
+    },
+    "controls": {
+      "length": 20000,
+      "n_sim": 300,
+      "ar_phi": [
+        0.05,
+        -0.05
+      ],
+      "garch": {
+        "omega": 0.02,
+        "alpha": 0.08,
+        "beta": 0.9,
+        "nu": 5.0
+      }
+    }
+  },
+  "null_models": {
+    "M0": "Gaussian random walk: iid N(mu, s^2) log returns (drift and volatility from training data)",
+    "M1": "Empirical shuffle: random permutation of training bars (returns with their intrabar shape)",
+    "M2_L10": "Circular block bootstrap of training bars, block length 10",
+    "M2_L100": "Circular block bootstrap of training bars, block length 100",
+    "M2_L500": "Circular block bootstrap of training bars, block length 500",
+    "M3": "GARCH(1,1) with standardised Student-t innovations, constant mean",
+    "M4": "GJR-GARCH(1,1) with standardised Student-t innovations (leverage/asymmetry), constant mean",
+    "M5": "IAAFT surrogate of training returns (exact return distribution + approx. power spectrum)"
+  },
+  "statistics": [
+    {
+      "name": "ema20_dist_mean",
+      "family": "EMA",
+      "kind": "distribution_location",
+      "margin_type": "abs",
+      "margin": 0.25
+    },
+    {
+      "name": "ema20_dist_sd",
+      "family": "EMA",
+      "kind": "distribution_scale",
+      "margin_type": "rel",
+      "margin": 0.1
+    },
+    {
+      "name": "ema20_dist_skew",
+      "family": "EMA",
+      "kind": "distribution_shape",
+      "margin_type": "abs",
+      "margin": 0.2
+    },
+    {
+      "name": "ema20_dist_kurt",
+      "family": "EMA",
+      "kind": "distribution_shape",
+      "margin_type": "abs",
+      "margin": 0.5
+    },
+    {
+      "name": "ema20_dist_acf1",
+      "family": "EMA",
+      "kind": "autocorrelation",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "ema20_dist_acf10",
+      "family": "EMA",
+      "kind": "autocorrelation",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "ema20_dist_acf50",
+      "family": "EMA",
+      "kind": "autocorrelation",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "ema20_cross_rate",
+      "family": "EMA",
+      "kind": "event_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "ema20_frac_above",
+      "family": "EMA",
+      "kind": "state_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "ema20_spell_mean",
+      "family": "EMA",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "ema20_spell_p90",
+      "family": "EMA",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "ema20_spell_max",
+      "family": "EMA",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "ema20_slope_sd",
+      "family": "EMA",
+      "kind": "distribution_scale",
+      "margin_type": "rel",
+      "margin": 0.1
+    },
+    {
+      "name": "ema20_sr_touch_rate",
+      "family": "EMA",
+      "kind": "event_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "ema20_sr_hold_prob",
+      "family": "EMA",
+      "kind": "transition_probability",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "ema50_dist_mean",
+      "family": "EMA",
+      "kind": "distribution_location",
+      "margin_type": "abs",
+      "margin": 0.25
+    },
+    {
+      "name": "ema50_dist_sd",
+      "family": "EMA",
+      "kind": "distribution_scale",
+      "margin_type": "rel",
+      "margin": 0.1
+    },
+    {
+      "name": "ema50_dist_skew",
+      "family": "EMA",
+      "kind": "distribution_shape",
+      "margin_type": "abs",
+      "margin": 0.2
+    },
+    {
+      "name": "ema50_dist_kurt",
+      "family": "EMA",
+      "kind": "distribution_shape",
+      "margin_type": "abs",
+      "margin": 0.5
+    },
+    {
+      "name": "ema50_dist_acf1",
+      "family": "EMA",
+      "kind": "autocorrelation",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "ema50_dist_acf10",
+      "family": "EMA",
+      "kind": "autocorrelation",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "ema50_dist_acf50",
+      "family": "EMA",
+      "kind": "autocorrelation",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "ema50_cross_rate",
+      "family": "EMA",
+      "kind": "event_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "ema50_frac_above",
+      "family": "EMA",
+      "kind": "state_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "ema50_spell_mean",
+      "family": "EMA",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "ema50_spell_p90",
+      "family": "EMA",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "ema50_spell_max",
+      "family": "EMA",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "ema50_slope_sd",
+      "family": "EMA",
+      "kind": "distribution_scale",
+      "margin_type": "rel",
+      "margin": 0.1
+    },
+    {
+      "name": "ema50_sr_touch_rate",
+      "family": "EMA",
+      "kind": "event_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "ema50_sr_hold_prob",
+      "family": "EMA",
+      "kind": "transition_probability",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "ema200_dist_mean",
+      "family": "EMA",
+      "kind": "distribution_location",
+      "margin_type": "abs",
+      "margin": 0.25
+    },
+    {
+      "name": "ema200_dist_sd",
+      "family": "EMA",
+      "kind": "distribution_scale",
+      "margin_type": "rel",
+      "margin": 0.1
+    },
+    {
+      "name": "ema200_dist_skew",
+      "family": "EMA",
+      "kind": "distribution_shape",
+      "margin_type": "abs",
+      "margin": 0.2
+    },
+    {
+      "name": "ema200_dist_kurt",
+      "family": "EMA",
+      "kind": "distribution_shape",
+      "margin_type": "abs",
+      "margin": 0.5
+    },
+    {
+      "name": "ema200_dist_acf1",
+      "family": "EMA",
+      "kind": "autocorrelation",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "ema200_dist_acf10",
+      "family": "EMA",
+      "kind": "autocorrelation",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "ema200_dist_acf50",
+      "family": "EMA",
+      "kind": "autocorrelation",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "ema200_cross_rate",
+      "family": "EMA",
+      "kind": "event_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "ema200_frac_above",
+      "family": "EMA",
+      "kind": "state_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "ema200_spell_mean",
+      "family": "EMA",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "ema200_spell_p90",
+      "family": "EMA",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "ema200_spell_max",
+      "family": "EMA",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "ema200_slope_sd",
+      "family": "EMA",
+      "kind": "distribution_scale",
+      "margin_type": "rel",
+      "margin": 0.1
+    },
+    {
+      "name": "ema20_50_cross_rate",
+      "family": "EMA",
+      "kind": "event_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "ema20_50_spell_mean",
+      "family": "EMA",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "ema20_50_spell_p90",
+      "family": "EMA",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "ema50_200_cross_rate",
+      "family": "EMA",
+      "kind": "event_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "ema50_200_spell_mean",
+      "family": "EMA",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "ema50_200_spell_p90",
+      "family": "EMA",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "trend_align_frac_bull",
+      "family": "EMA",
+      "kind": "state_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "trend_align_frac_bear",
+      "family": "EMA",
+      "kind": "state_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "trend_align_entry_rate",
+      "family": "EMA",
+      "kind": "event_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "trend_align_spell_mean",
+      "family": "EMA",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "trend_align_spell_p90",
+      "family": "EMA",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "trend_align_spell_max",
+      "family": "EMA",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "sig_ema_golden_success",
+      "family": "EMA",
+      "kind": "signal_success",
+      "margin_type": "abs",
+      "margin": 0.03
+    },
+    {
+      "name": "rsi_mean",
+      "family": "RSI",
+      "kind": "distribution_location",
+      "margin_type": "abs",
+      "margin": 2.0
+    },
+    {
+      "name": "rsi_sd",
+      "family": "RSI",
+      "kind": "distribution_scale",
+      "margin_type": "rel",
+      "margin": 0.1
+    },
+    {
+      "name": "rsi_skew",
+      "family": "RSI",
+      "kind": "distribution_shape",
+      "margin_type": "abs",
+      "margin": 0.2
+    },
+    {
+      "name": "rsi_kurt",
+      "family": "RSI",
+      "kind": "distribution_shape",
+      "margin_type": "abs",
+      "margin": 0.5
+    },
+    {
+      "name": "rsi_q01",
+      "family": "RSI",
+      "kind": "distribution_location",
+      "margin_type": "abs",
+      "margin": 2.0
+    },
+    {
+      "name": "rsi_q05",
+      "family": "RSI",
+      "kind": "distribution_location",
+      "margin_type": "abs",
+      "margin": 2.0
+    },
+    {
+      "name": "rsi_q95",
+      "family": "RSI",
+      "kind": "distribution_location",
+      "margin_type": "abs",
+      "margin": 2.0
+    },
+    {
+      "name": "rsi_q99",
+      "family": "RSI",
+      "kind": "distribution_location",
+      "margin_type": "abs",
+      "margin": 2.0
+    },
+    {
+      "name": "rsi_frac_low",
+      "family": "RSI",
+      "kind": "state_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "rsi_frac_high",
+      "family": "RSI",
+      "kind": "state_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "rsi_low_entry_rate",
+      "family": "RSI",
+      "kind": "event_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "rsi_high_entry_rate",
+      "family": "RSI",
+      "kind": "event_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "rsi_low_spell_mean",
+      "family": "RSI",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "rsi_high_spell_mean",
+      "family": "RSI",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "rsi_low_spell_max",
+      "family": "RSI",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "rsi_high_spell_max",
+      "family": "RSI",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "rsi_low_reentry_prob10",
+      "family": "RSI",
+      "kind": "transition_probability",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "rsi_high_reentry_prob10",
+      "family": "RSI",
+      "kind": "transition_probability",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "rsi_low_to_mid_prob20",
+      "family": "RSI",
+      "kind": "transition_probability",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "rsi_high_to_mid_prob20",
+      "family": "RSI",
+      "kind": "transition_probability",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "rsi_acf1",
+      "family": "RSI",
+      "kind": "autocorrelation",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "rsi_acf5",
+      "family": "RSI",
+      "kind": "autocorrelation",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "rsi_acf20",
+      "family": "RSI",
+      "kind": "autocorrelation",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "rsi_p_low_low",
+      "family": "RSI",
+      "kind": "transition_probability",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "rsi_p_high_high",
+      "family": "RSI",
+      "kind": "transition_probability",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "rsi_p_mid_low",
+      "family": "RSI",
+      "kind": "transition_probability",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "rsi_p_mid_high",
+      "family": "RSI",
+      "kind": "transition_probability",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "rsi_entropy3",
+      "family": "RSI",
+      "kind": "entropy",
+      "margin_type": "rel",
+      "margin": 0.05
+    },
+    {
+      "name": "rsi_entropy_rate3",
+      "family": "RSI",
+      "kind": "entropy",
+      "margin_type": "rel",
+      "margin": 0.05
+    },
+    {
+      "name": "rsi_entropy10",
+      "family": "RSI",
+      "kind": "entropy",
+      "margin_type": "rel",
+      "margin": 0.05
+    },
+    {
+      "name": "rsi_entropy_rate10",
+      "family": "RSI",
+      "kind": "entropy",
+      "margin_type": "rel",
+      "margin": 0.05
+    },
+    {
+      "name": "sig_rsi_oversold_success",
+      "family": "RSI",
+      "kind": "signal_success",
+      "margin_type": "abs",
+      "margin": 0.03
+    },
+    {
+      "name": "sig_rsi_overbought_success",
+      "family": "RSI",
+      "kind": "signal_success",
+      "margin_type": "abs",
+      "margin": 0.03
+    },
+    {
+      "name": "macd_hist_sd",
+      "family": "MACD",
+      "kind": "distribution_scale",
+      "margin_type": "rel",
+      "margin": 0.1
+    },
+    {
+      "name": "macd_hist_skew",
+      "family": "MACD",
+      "kind": "distribution_shape",
+      "margin_type": "abs",
+      "margin": 0.2
+    },
+    {
+      "name": "macd_hist_kurt",
+      "family": "MACD",
+      "kind": "distribution_shape",
+      "margin_type": "abs",
+      "margin": 0.5
+    },
+    {
+      "name": "macd_hist_acf1",
+      "family": "MACD",
+      "kind": "autocorrelation",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "macd_hist_acf5",
+      "family": "MACD",
+      "kind": "autocorrelation",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "macd_line_sd",
+      "family": "MACD",
+      "kind": "distribution_scale",
+      "margin_type": "rel",
+      "margin": 0.1
+    },
+    {
+      "name": "macd_line_kurt",
+      "family": "MACD",
+      "kind": "distribution_shape",
+      "margin_type": "abs",
+      "margin": 0.5
+    },
+    {
+      "name": "macd_signal_cross_rate",
+      "family": "MACD",
+      "kind": "event_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "macd_signal_spell_mean",
+      "family": "MACD",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "macd_signal_spell_p90",
+      "family": "MACD",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "macd_zero_cross_rate",
+      "family": "MACD",
+      "kind": "event_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "macd_zero_spell_mean",
+      "family": "MACD",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "macd_hist_extreme_rate",
+      "family": "MACD",
+      "kind": "event_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "macd_hist_extreme_frac",
+      "family": "MACD",
+      "kind": "state_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "macd_hist_extreme_spell_mean",
+      "family": "MACD",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "macd_hist_turn_rate",
+      "family": "MACD",
+      "kind": "event_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "sig_macd_bull_cross_success",
+      "family": "MACD",
+      "kind": "signal_success",
+      "margin_type": "abs",
+      "margin": 0.03
+    },
+    {
+      "name": "sig_macd_bear_cross_success",
+      "family": "MACD",
+      "kind": "signal_success",
+      "margin_type": "abs",
+      "margin": 0.03
+    },
+    {
+      "name": "bb_pctb_mean",
+      "family": "BB",
+      "kind": "distribution_location",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "bb_pctb_sd",
+      "family": "BB",
+      "kind": "distribution_scale",
+      "margin_type": "rel",
+      "margin": 0.1
+    },
+    {
+      "name": "bb_pctb_kurt",
+      "family": "BB",
+      "kind": "distribution_shape",
+      "margin_type": "abs",
+      "margin": 0.5
+    },
+    {
+      "name": "bb_pctb_q01",
+      "family": "BB",
+      "kind": "distribution_location",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "bb_pctb_q99",
+      "family": "BB",
+      "kind": "distribution_location",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "bb_frac_above",
+      "family": "BB",
+      "kind": "state_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "bb_frac_below",
+      "family": "BB",
+      "kind": "state_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "bb_break_upper_rate",
+      "family": "BB",
+      "kind": "event_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "bb_break_lower_rate",
+      "family": "BB",
+      "kind": "event_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "bb_outside_spell_mean",
+      "family": "BB",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "bb_touch_upper_rate",
+      "family": "BB",
+      "kind": "event_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "bb_touch_lower_rate",
+      "family": "BB",
+      "kind": "event_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "bb_reinside_prob5",
+      "family": "BB",
+      "kind": "transition_probability",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "bb_bw_mean",
+      "family": "BB",
+      "kind": "distribution_scale",
+      "margin_type": "rel",
+      "margin": 0.1
+    },
+    {
+      "name": "bb_bw_cv",
+      "family": "BB",
+      "kind": "distribution_scale",
+      "margin_type": "rel",
+      "margin": 0.1
+    },
+    {
+      "name": "bb_logbw_acf1",
+      "family": "BB",
+      "kind": "autocorrelation",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "bb_logbw_acf20",
+      "family": "BB",
+      "kind": "autocorrelation",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "bb_pctb_acf1",
+      "family": "BB",
+      "kind": "autocorrelation",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "bb_pctb_acf5",
+      "family": "BB",
+      "kind": "autocorrelation",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "bb_squeeze_rate",
+      "family": "BB",
+      "kind": "event_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "bb_expansion_rate",
+      "family": "BB",
+      "kind": "event_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "bb_squeeze_breakout_prob20",
+      "family": "BB",
+      "kind": "transition_probability",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "sig_bb_breakout_up_success",
+      "family": "BB",
+      "kind": "signal_success",
+      "margin_type": "abs",
+      "margin": 0.03
+    },
+    {
+      "name": "sig_bb_meanrev_lower_success",
+      "family": "BB",
+      "kind": "signal_success",
+      "margin_type": "abs",
+      "margin": 0.03
+    },
+    {
+      "name": "adx_mean",
+      "family": "ADX",
+      "kind": "distribution_location",
+      "margin_type": "abs",
+      "margin": 2.0
+    },
+    {
+      "name": "adx_sd",
+      "family": "ADX",
+      "kind": "distribution_scale",
+      "margin_type": "rel",
+      "margin": 0.1
+    },
+    {
+      "name": "adx_skew",
+      "family": "ADX",
+      "kind": "distribution_shape",
+      "margin_type": "abs",
+      "margin": 0.2
+    },
+    {
+      "name": "adx_q05",
+      "family": "ADX",
+      "kind": "distribution_location",
+      "margin_type": "abs",
+      "margin": 2.0
+    },
+    {
+      "name": "adx_q95",
+      "family": "ADX",
+      "kind": "distribution_location",
+      "margin_type": "abs",
+      "margin": 2.0
+    },
+    {
+      "name": "adx_frac_trend",
+      "family": "ADX",
+      "kind": "state_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "adx_frac_notrend",
+      "family": "ADX",
+      "kind": "state_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "adx_trend_entry_rate",
+      "family": "ADX",
+      "kind": "event_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "adx_trend_spell_mean",
+      "family": "ADX",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "adx_trend_spell_p90",
+      "family": "ADX",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "adx_trend_spell_max",
+      "family": "ADX",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "adx_notrend_spell_mean",
+      "family": "ADX",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "adx_rising_frac",
+      "family": "ADX",
+      "kind": "state_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "adx_rise_spell_mean",
+      "family": "ADX",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "adx_turn_rate",
+      "family": "ADX",
+      "kind": "event_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "adx_acf1",
+      "family": "ADX",
+      "kind": "autocorrelation",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "adx_acf10",
+      "family": "ADX",
+      "kind": "autocorrelation",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "adx_acf50",
+      "family": "ADX",
+      "kind": "autocorrelation",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "adx_p_trend_trend",
+      "family": "ADX",
+      "kind": "transition_probability",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "adx_p_notrend_notrend",
+      "family": "ADX",
+      "kind": "transition_probability",
+      "margin_type": "abs",
+      "margin": 0.05
+    },
+    {
+      "name": "adx_entropy3",
+      "family": "ADX",
+      "kind": "entropy",
+      "margin_type": "rel",
+      "margin": 0.05
+    },
+    {
+      "name": "adx_entropy_rate3",
+      "family": "ADX",
+      "kind": "entropy",
+      "margin_type": "rel",
+      "margin": 0.05
+    },
+    {
+      "name": "adx_di_cross_rate",
+      "family": "ADX",
+      "kind": "event_frequency",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "adx_di_spell_mean",
+      "family": "ADX",
+      "kind": "duration",
+      "margin_type": "rel",
+      "margin": 0.2
+    },
+    {
+      "name": "sig_adx_trend_follow_success",
+      "family": "ADX",
+      "kind": "signal_success",
+      "margin_type": "abs",
+      "margin": 0.03
+    }
+  ],
+  "value_histograms": {
+    "rsi": [
+      0.0,
+      100.0
+    ],
+    "adx": [
+      0.0,
+      100.0
+    ],
+    "di_diff": [
+      -100.0,
+      100.0
+    ],
+    "d20": [
+      -15.0,
+      15.0
+    ],
+    "d50": [
+      -30.0,
+      30.0
+    ],
+    "d200": [
+      -60.0,
+      60.0
+    ],
+    "pctb": [
+      -1.0,
+      2.0
+    ],
+    "bw_n": [
+      0.0,
+      40.0
+    ],
+    "hist_n": [
+      -4.0,
+      4.0
+    ],
+    "macd_n": [
+      -20.0,
+      20.0
+    ]
+  },
+  "decision_rules": {
+    "rejection": "BH q < alpha within (segment, null model) family; strict: BY q < alpha",
+    "categories": {
+      "no_reliable_deviation": "no null model rejected and MDE <= margin for the advanced nulls",
+      "insufficient_power": "no null model rejected but MDE > margin for all advanced nulls",
+      "only_vs_simple_nulls": "rejected by M0 and/or M1 only",
+      "partial_vs_advanced_nulls": "rejected by some but not all of M2_L100, M3, M4, M5",
+      "robust_vs_advanced_nulls": "rejected by all advanced nulls with the same sign",
+      "strict_robust": "robust + BY-significant for all advanced nulls + replicated in the holdout (p<alpha, same sign)",
+      "predictive_value": "Experiment B/D: Clark-West p (BH) < alpha for benchmark+indicator vs benchmark in walk-forward AND holdout",
+      "economic_value": "Experiment E: net (base costs) timing alpha > 0 with MC p < alpha vs null surrogates in holdout"
+    }
+  },
+  "holdout": "data from splits.valid_end on are only readable with TIFALS_UNLOCK_HOLDOUT=1 (final frozen run)"
+}
