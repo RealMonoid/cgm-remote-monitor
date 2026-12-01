@@ -16,6 +16,44 @@ def mc_pvalue_two_sided(obs: float, null: np.ndarray) -> float:
     return float(min(1.0, 2 * min(hi, lo)))
 
 
+def _gpd_tail_p(excess_obs: float, tail: np.ndarray, frac: float) -> float | None:
+    """P(X > u + excess_obs) = frac * GPD.sf(excess_obs) fitted to the exceedances `tail` (>0)."""
+    from scipy.stats import genpareto
+    if tail.size < 20 or np.ptp(tail) == 0:
+        return None
+    try:
+        c, loc, scale = genpareto.fit(tail, floc=0.0)
+    except Exception:
+        return None
+    if not np.isfinite(scale) or scale <= 0:
+        return None
+    return float(max(frac * genpareto.sf(excess_obs, c, 0.0, scale), 1e-12))
+
+
+def mc_pvalue_two_sided_gpd(obs: float, null: np.ndarray, min_exceed: int = 10, tail_frac: float = 0.1) -> float:
+    """Two-sided MC p-value; in the far tail (< min_exceed null values beyond obs) the tail probability
+    is estimated with a generalised Pareto fit to the most extreme 10 % of the null distribution
+    (Knijnenburg et al. 2009, Bioinformatics 25:i161). Falls back to the empirical p-value."""
+    null = null[np.isfinite(null)]
+    if not np.isfinite(obs) or null.size == 0:
+        return np.nan
+    p_emp = mc_pvalue_two_sided(obs, null)
+    n = null.size
+    n_hi = np.sum(null >= obs)
+    n_lo = np.sum(null <= obs)
+    if min(n_hi, n_lo) >= min_exceed:
+        return p_emp
+    if n_hi < n_lo:  # upper tail
+        u = np.quantile(null, 1 - tail_frac)
+        p1 = _gpd_tail_p(obs - u, null[null > u] - u, tail_frac) if obs > u else None
+    else:
+        u = np.quantile(null, tail_frac)
+        p1 = _gpd_tail_p(u - obs, u - null[null < u], tail_frac) if obs < u else None
+    if p1 is None:
+        return p_emp
+    return float(min(1.0, 2 * p1))
+
+
 def mc_pvalue_upper(obs: float, null: np.ndarray) -> float:
     null = null[np.isfinite(null)]
     if not np.isfinite(obs) or null.size == 0:

@@ -1331,9 +1331,35 @@
       "partial_vs_advanced_nulls": "rejected by some but not all of M2_L100, M3, M4, M5",
       "robust_vs_advanced_nulls": "rejected by all advanced nulls with the same sign",
       "strict_robust": "robust + BY-significant for all advanced nulls + replicated in the holdout (p<alpha, same sign)",
-      "predictive_value": "Experiment B/D: Clark-West p (BH) < alpha for benchmark+indicator vs benchmark in walk-forward AND holdout",
+      "predictive_value": "Clark-West p (BH) < alpha AND OOS Delta R^2 > 0 for BENCH+indicator vs BENCH, in walk-forward AND holdout",
       "economic_value": "Experiment E: net (base costs) timing alpha > 0 with MC p < alpha vs null surrogates in holdout"
     }
   },
-  "holdout": "data from splits.valid_end on are only readable with TIFALS_UNLOCK_HOLDOUT=1 (final frozen run)"
+  "holdout": "data from splits.valid_end on are only readable with TIFALS_UNLOCK_HOLDOUT=1 (final frozen run)",
+  "amendments": [
+    {
+      "timestamp_utc": "2026-12-01T04:14:00Z",
+      "made_before": "any full-scale result of Experiments B-F; Experiment A unaffected (its run uses the registered configuration)",
+      "new_config_sha256": "343d7ab9d91c0b36d767515325de0796cfc6c5419b5cd2a31ed2ab51e7167a52",
+      "changes": [
+        "splits.min_train_bars 1500 -> 500 so that daily walk-forward folds are estimable (technical feasibility, seen only in the smoke test)",
+        "criterion 'predictive_value': Clark-West one-sided p (BH over all comparisons of a run) < 0.05 AND realised OOS Delta R^2 > 0, both in walk-forward AND holdout. Reason: the CW statistic tests population-level nested predictability and can be significant while the realised forecast is worse.",
+        "Experiment B conditioning strata: sign/ret targets B = tercile(cum20) x tercile(ret1) x tercile(log RV20/RV100) (27 strata); absret/rv targets B = quintile(log RV20) x tercile(log RV20/RV100) (15 strata)",
+        "Experiment B 'MI under H0': predictive.mi_null_counts surrogates of M1 and M3 per series",
+        "Experiment E null models: M1, M2_L100, M3 with economic.n_sim_null=500 surrogates per series and segment",
+        "Experiment F: nulladj.n_null_paths H0 test paths per series and segment; strategy filters as in exp_f.FILTER_RULES",
+        "sign target in Experiment D is modelled with a linear probability model (ridge), evaluated by Brier score / AUC / log-loss"
+      ]
+    },
+    {
+      "timestamp_utc": "2026-12-01T04:19:52+00:00",
+      "made_before": "inspection of any real-data result of Experiments A-F; triggered exclusively by the synthetic control experiments",
+      "new_config_sha256": "343d7ab9d91c0b36d767515325de0796cfc6c5419b5cd2a31ed2ab51e7167a52",
+      "changes": [
+        "Experiment A p-values: where fewer than 10 null values are as extreme as the observation, the tail probability is estimated by a generalised Pareto fit to the most extreme 10% of the null distribution (Knijnenburg et al. 2009). Reason: on the POS_REGIME control 41% of raw p-values under M3 were < 0.05 but BH rejected 0% because empirical p-values cannot fall below 2/(N+1). Empirical p-values are reported alongside (column p_value_empirical).",
+        "Experiment B CMI null: circular shifts of X against the aligned (Y, B) instead of local permutation within B strata. Reason: the local permutation null produced 32-76% BH-significant CMI values on the iid negative control (anti-conservative under overlapping/autocorrelated targets). The shift null is conservative; the primary test of incremental information is Experiment D.",
+        "Control outputs are written to results/controls/* (tag) so that real-data files are not overwritten."
+      ]
+    }
+  ]
 }

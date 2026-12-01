@@ -84,7 +84,13 @@ def _worker_chunk(task: dict):
             h0 = task["start"].get(f"h0_{model}")
             o, h, l, c, info = generate(model, cal, task["n_bars"], rng, c0=task["start"]["c0"], h0=h0,
                                         iaaft_max_iter=cfg_raw["nulls"]["iaaft_max_iter"])
-        v, hs = compute_stats(o, h, l, c, p, ev)
+        if task.get("kind", "A") == "E":
+            from .exp_e import evaluate_rules, metrics_vector
+            res = evaluate_rules(o, h, l, c, p, task["tf"], cfg_raw["economic"]["cost_scenarios"], p["warmup"],
+                                 cost_mult=task.get("cost_mult", 1.0))
+            v, hs = metrics_vector(res), np.zeros((0,), np.int32)
+        else:
+            v, hs = compute_stats(o, h, l, c, p, ev)
         vals.append(v)
         hists.append(hs.astype(np.int32))
         extra.append(info.get("iaaft_iter", -1))
@@ -95,7 +101,8 @@ def job_path(cfg: Config, exp: str, sym: str, tf: str, part: str, model: str) ->
     return cfg.path("checkpoints") / exp / f"{sym}_{tf}_{part}_{model}.npz"
 
 
-def run_jobs(cfg: Config, exp: str, jobs: list[dict], n_workers: int | None = None, chunk: int = 25) -> None:
+def run_jobs(cfg: Config, exp: str, jobs: list[dict], n_workers: int | None = None, chunk: int = 25,
+             kind: str = "A") -> None:
     """jobs: dicts with sym, tf, part, model, n_sim. Skips jobs whose final checkpoint exists."""
     n_workers = n_workers or max(1, (os.cpu_count() or 2))
     p = indicator_params(cfg)
@@ -124,7 +131,8 @@ def run_jobs(cfg: Config, exp: str, jobs: list[dict], n_workers: int | None = No
             tasks.append({"cfg": cfg.raw, "sym": j["sym"], "tf": j["tf"], "model": j["model"],
                           "calib_path": str(calib_path(cfg, j["sym"], j["tf"])), "ind_params": p,
                           "seeds": seeds[s:s + chunk], "chunk_start": s, "n_bars": n_bars, "start": start,
-                          "real_ohlc": real, "boot_block": boot_block, "chunk_path": str(cp)})
+                          "real_ohlc": real, "boot_block": boot_block, "chunk_path": str(cp), "kind": kind,
+                          "cost_mult": cfg["economic"]["sol_spread_mult"] if j["sym"].startswith("SOL") else 1.0})
     # big series first for better load balancing
     tasks.sort(key=lambda t: -t["n_bars"] * (8 if t["model"] == "M5" else 1))
     t0 = time.time()

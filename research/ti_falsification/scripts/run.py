@@ -105,7 +105,46 @@ def stage_controls(cfg, args):
     dres.to_csv(out / "A_controls_distances.csv", index=False)
 
 
-STAGES = {"preregister": stage_preregister, "A": stage_A, "validate": stage_validate, "controls": stage_controls}
+def stage_controls_bde(cfg, args):
+    from tifals.experiments import stages
+    from tifals.experiments.controls import build_controls
+    series = [(s, "1h") for s in build_controls(cfg)]
+    stages.stage_b(cfg, series, "dev", tag="controls")
+    stages.stage_d(cfg, series, "walkforward", tag="controls")
+    cfg.raw["economic"]["n_sim_null"] = 200
+    stages.stage_e(cfg, series, "dev", tag="controls")
+
+
+def stage_B(cfg, args):
+    from tifals.experiments import stages
+    stages.stage_b(cfg, all_series(cfg, args.timeframes), args.part,
+                   cfg["predictive"]["mi_null_counts"] if args.part == "dev" else None)
+
+
+def stage_D(cfg, args):
+    from tifals.experiments import stages
+    stages.stage_d(cfg, all_series(cfg, args.timeframes), "holdout" if args.part == "holdout" else "walkforward")
+
+
+def stage_E(cfg, args):
+    from tifals.experiments import stages
+    stages.stage_e(cfg, all_series(cfg, args.timeframes), args.part)
+
+
+def stage_F(cfg, args):
+    from tifals.experiments import stages
+    parts = ["holdout"] if args.part == "holdout" else ["dev", "valid"]
+    stages.stage_f(cfg, all_series(cfg, args.timeframes), parts, cfg["nulladj"]["n_null_paths"])
+
+
+def stage_report(cfg, args):
+    from tifals.report.build import build_report
+    build_report(cfg)
+
+
+STAGES = {"preregister": stage_preregister, "A": stage_A, "validate": stage_validate, "controls": stage_controls,
+          "controls_bde": stage_controls_bde, "B": stage_B, "D": stage_D, "E": stage_E, "F": stage_F,
+          "report": stage_report}
 
 
 def main():

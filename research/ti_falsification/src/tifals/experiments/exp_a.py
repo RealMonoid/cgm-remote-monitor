@@ -20,7 +20,8 @@ import pandas as pd
 from ..config import Config
 from ..indicators.core import indicator_params
 from ..indicators.stats_vector import HIST_SPECS, stat_meta, stat_names
-from ..stats.montecarlo import bh, bootstrap_ci, by, distance_tests, effect_size, mc_pvalue_two_sided
+from ..stats.montecarlo import (bh, bootstrap_ci, by, distance_tests, effect_size, mc_pvalue_two_sided,
+                                mc_pvalue_two_sided_gpd)
 from .engine import job_path, real_stats, run_jobs
 
 log = logging.getLogger("tifals.expA")
@@ -65,7 +66,8 @@ def analyze(cfg: Config, part: str, series: list[tuple[str, str]], exp: str = "A
             for j, name in enumerate(names):
                 null = V[:, j]
                 es = effect_size(rv[j], null)
-                pv = mc_pvalue_two_sided(rv[j], null)
+                pv_emp = mc_pvalue_two_sided(rv[j], null)
+                pv = mc_pvalue_two_sided_gpd(rv[j], null)
                 zb = (boot[:, j] - es["null_mean"]) / es["null_sd"] if es["null_sd"] and es["null_sd"] > 0 else np.full(boot.shape[0], np.nan)
                 lo, hi = bootstrap_ci(zb)
                 slo, shi = bootstrap_ci(boot[:, j])
@@ -84,7 +86,7 @@ def analyze(cfg: Config, part: str, series: list[tuple[str, str]], exp: str = "A
                              "effect_z": es["z"], "z_ci_lo": lo, "z_ci_hi": hi, "percentile": es["percentile"],
                              "deviation": dev, "deviation_type": meta["margin_type"], "margin": meta["margin"],
                              "mde": mde, "underpowered": bool(mde > meta["margin"]),
-                             "p_value": pv, "n_sim": int(null.size), "n_nan_null": int(np.isnan(null).sum())})
+                             "p_value": pv, "p_value_empirical": pv_emp, "n_sim": int(null.size), "n_nan_null": int(np.isnan(null).sum())})
             for k, (hname, (lo_, hi_)) in enumerate(HIST_SPECS.items()):
                 d = distance_tests(rh[k], H[:, k, :].astype(float), (hi_ - lo_) / H.shape[-1])
                 for dist, res in d.items():
